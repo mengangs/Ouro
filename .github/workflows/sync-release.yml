@@ -1,0 +1,68 @@
+name: Sync Release to OuroWeb CDN
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sync (leave empty for latest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  sync-to-r2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger OuroWeb Release Sync
+        env:
+          RELEASE_SYNC_TOKEN: ${{ secrets.RELEASE_SYNC_TOKEN }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_TAG:-$EVENT_TAG}"
+          if [ -z "${RELEASE_SYNC_TOKEN}" ]; then
+            echo "Error: RELEASE_SYNC_TOKEN repository secret is not set." >&2
+            exit 1
+          fi
+
+          if [ -n "${TAG}" ]; then
+            PAYLOAD=$(printf '{"tag":"%s"}' "${TAG}")
+          else
+            PAYLOAD='{}'
+          fi
+
+          echo "Syncing release (${TAG:-latest}) to https://ouro.us.ci/api/internal/sync-release ..."
+          HTTP_CODE=$(curl -sS -o /tmp/sync-response.json -w "%{http_code}" \
+            -X POST "https://ouro.us.ci/api/internal/sync-release" \
+            -H "Authorization: Bearer ${RELEASE_SYNC_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "${PAYLOAD}")
+
+          echo "HTTP status: ${HTTP_CODE}"
+          cat /tmp/sync-response.json
+          echo ""
+
+          if [ "${HTTP_CODE}" -ne 200 ]; then
+            echo "Release sync failed with HTTP ${HTTP_CODE}" >&2
+            exit 1
+          fi
+
+          DOWNLOAD_URL=$(jq -r '.downloadUrl // empty' /tmp/sync-response.json)
+          if [ -z "${DOWNLOAD_URL}" ]; then
+            echo "Missing downloadUrl in sync response" >&2
+            exit 1
+          fi
+
+          echo "Verifying CDN download availability: ${DOWNLOAD_URL}"
+          CDN_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -I "${DOWNLOAD_URL}")
+          echo "CDN HEAD status: ${CDN_CODE}"
+          if [ "${CDN_CODE}" -ne 200 ]; then
+            echo "CDN verification failed with HTTP ${CDN_CODE}" >&2
+            exit 1
+          fi

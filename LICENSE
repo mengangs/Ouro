@@ -1,0 +1,23 @@
+Ouro Binary Distribution License
+Copyright (c) 2026 Ouro. All rights reserved.
+
+1. Proprietary Software
+Ouro and all compiled binary artifacts distributed through this repository
+(including OuroApp.ipa and associated assets) are proprietary, closed-source
+software. No source code license is granted.
+
+2. Permitted Personal Use
+You may download and install official, unmodified releases of Ouro strictly for
+personal, non-commercial use on iOS devices you own or control.
+
+3. Restrictions
+Without prior written permission from the copyright holder, you may not:
+- Redistribute, mirror commercially, sell, or repackage OuroApp.ipa;
+- Modify, patch, inject advertisements or tracking into, or rebrand the binaries;
+- Reverse engineer, decompile, or disassemble the software except to the extent
+  expressly permitted by applicable law.
+
+4. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
