@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Trigger OuroWeb Release Sync
         env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RELEASE_SYNC_TOKEN: ${{ secrets.RELEASE_SYNC_TOKEN }}
           EVENT_TAG: ${{ github.event.release.tag_name }}
           EVENT_NAME: ${{ github.event.release.name }}
@@ -28,15 +30,30 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${INPUT_TAG:-$EVENT_TAG}"
+          NAME="${EVENT_NAME}"
+          BODY="${EVENT_BODY}"
+
           if [ -z "${RELEASE_SYNC_TOKEN}" ]; then
             echo "Error: RELEASE_SYNC_TOKEN repository secret is not set." >&2
             exit 1
           fi
 
+          # On manual workflow_dispatch, hydrate tag/title/body via authenticated gh CLI (no rate-limit risk)
+          if [ -z "${NAME}" ]; then
+            if [ -n "${TAG}" ]; then
+              META=$(gh release view "${TAG}" --json tagName,name,body)
+            else
+              META=$(gh release view --json tagName,name,body)
+            fi
+            TAG=$(printf '%s' "${META}" | jq -r '.tagName // empty')
+            NAME=$(printf '%s' "${META}" | jq -r '.name // empty')
+            BODY=$(printf '%s' "${META}" | jq -r '.body // empty')
+          fi
+
           PAYLOAD=$(jq -n \
             --arg tag "${TAG}" \
-            --arg name "${EVENT_NAME}" \
-            --arg body "${EVENT_BODY}" \
+            --arg name "${NAME}" \
+            --arg body "${BODY}" \
             '{tag: $tag, releaseName: $name, releaseBody: $body}')
 
           echo "Syncing release (${TAG:-latest}) to https://ouro.us.ci/api/internal/sync-release ..."
