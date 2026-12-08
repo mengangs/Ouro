@@ -8,7 +8,7 @@
 
 # Ouro
 
-**Sign and run apps freely on your iPhone.**
+**Sign and run apps freely on your iPhone.**<br>
 7-day automatic renewal and isolated app clones with a personal Apple ID, or unlimited installs with your own signing certificate.
 
 [![Latest Release](https://img.shields.io/github/v/release/mengangs/Ouro?label=Release&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/mengangs/Ouro/releases/latest)

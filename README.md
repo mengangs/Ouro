@@ -8,7 +8,7 @@
 
 # Ouro
 
-**在 iPhone 上自由签名并运行每一款应用。**
+**在 iPhone 上自由签名并运行每一款应用。**<br>
 支持个人 Apple 账号 7 天自动续签与独立多开，也可导入签名证书不限数量直装。
 
 [![最新版本](https://img.shields.io/github/v/release/mengangs/Ouro?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/mengangs/Ouro/releases/latest)
