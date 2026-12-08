@@ -22,6 +22,8 @@ jobs:
         env:
           RELEASE_SYNC_TOKEN: ${{ secrets.RELEASE_SYNC_TOKEN }}
           EVENT_TAG: ${{ github.event.release.tag_name }}
+          EVENT_NAME: ${{ github.event.release.name }}
+          EVENT_BODY: ${{ github.event.release.body }}
           INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
@@ -31,11 +33,11 @@ jobs:
             exit 1
           fi
 
-          if [ -n "${TAG}" ]; then
-            PAYLOAD=$(printf '{"tag":"%s"}' "${TAG}")
-          else
-            PAYLOAD='{}'
-          fi
+          PAYLOAD=$(jq -n \
+            --arg tag "${TAG}" \
+            --arg name "${EVENT_NAME}" \
+            --arg body "${EVENT_BODY}" \
+            '{tag: $tag, releaseName: $name, releaseBody: $body}')
 
           echo "Syncing release (${TAG:-latest}) to https://ouro.us.ci/api/internal/sync-release ..."
           HTTP_CODE=$(curl -sS -o /tmp/sync-response.json -w "%{http_code}" \
