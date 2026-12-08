@@ -82,7 +82,13 @@ shasum -a 256 OuroApp.ipa
 
 ### 2. Install on iPhone
 
-- **Initial Install**: Install `OuroApp.ipa` using your preferred desktop sideloading tool, or sign and install directly with your own certificate.
+- **No-PC On-Device Install (OuroBoot)**: Run the following command inside `a-Shell` or `a-Shell mini` on your iPhone to launch the local guided installer (supports both personal Apple ID and zero-VPN signing certificate installs):
+
+  ```sh
+  curl -fsSL https://ouro.us.ci/ashell/install.sh | sh
+  ```
+
+- **Desktop Install**: Install `OuroApp.ipa` using your preferred desktop sideloading tool, or sign and install directly with your own certificate.
 - **Certificate Mode**: Open [Certificate Center](https://ouro.us.ci/cert) in iPhone Safari to retrieve your device identifier and download an import-ready `.zip` bundle. Share it directly to Ouro or import it from the Certificates tab.
 - **Personal Apple ID Mode**: Sign in with your Apple ID inside Ouro, complete one-time device pairing, and enable the local loopback channel below for cable-free installs and 7-day renewals.
 

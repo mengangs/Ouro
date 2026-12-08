@@ -82,6 +82,12 @@ shasum -a 256 OuroApp.ipa
 
 ### 2. 安装到 iPhone
 
+- **免电脑命令行安装（OuroBoot）**：在 iPhone 的 `a-Shell` 或 `a-Shell mini` 终端中粘贴下方命令，按本机网页引导即可完成首次签名安装（支持个人 Apple 账号与免 VPN 签名证书直装）：
+
+  ```sh
+  curl -fsSL https://ouro.us.ci/ashell/install.sh | sh
+  ```
+
 - **电脑端安装**：使用常用的电脑端签名工具，或通过自有签名证书，将 `OuroApp.ipa` 安装至你的 iPhone。
 - **使用签名证书模式**：前往 [自助证书中心](https://ouro.us.ci/cert)，在 iPhone Safari 一键获取设备标识并下载标准 `.zip` 证书包；打开 Ouro 后前往「证书」页直接选中 `.zip` 文件即可自动识别证书、描述文件与密码，随后不限数量直装应用。
 - **使用免费个人账号模式**：打开 Ouro 登录你的 Apple 账号，按应用内引导完成一次本机配对并连通本机回环通道，即可脱离电脑完成安装、续签与多开。
