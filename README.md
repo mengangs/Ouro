@@ -35,24 +35,6 @@
 > - **官方发布仓库**：[github.com/mengangs/Ouro](https://github.com/mengangs/Ouro)（仅分发正式编译包 `OuroApp.ipa`、校验摘要与更新日志，不含源代码）
 > - 个人账号签名需在手机本地登录 Apple 账号，请勿安装来自非官方镜像或第三方重打包的安装包；安装前请核对同版本附带的 `SHA256SUMS.txt`。
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/zh/01-renew-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/zh/01-renew-light.png">
-    <img src="docs/images/zh/01-renew-light.png" width="28%" alt="续签周期与通道状态">
-  </picture>&nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/zh/02-apps-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/zh/02-apps-light.png">
-    <img src="docs/images/zh/02-apps-light.png" width="28%" alt="主屏幕常驻与多开容器">
-  </picture>&nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/zh/03-icons-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/zh/03-icons-light.png">
-    <img src="docs/images/zh/03-icons-light.png" width="28%" alt="桌面图标与外观定制">
-  </picture>
-</p>
-
 ---
 
 ## v0.2.0 更新

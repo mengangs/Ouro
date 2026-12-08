@@ -35,24 +35,6 @@
 > - **Release Repository**: [github.com/mengangs/Ouro](https://github.com/mengangs/Ouro) (compiled `OuroApp.ipa` binaries, checksums, and release notes only; no source code)
 > - Personal Apple ID signing authenticates directly on your device. Never install repacked binaries from unofficial mirrors, and always verify `OuroApp.ipa` against `SHA256SUMS.txt`.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/01-renew-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/en/01-renew-light.png">
-    <img src="docs/images/en/01-renew-light.png" width="28%" alt="Renewal cycle and channel telemetry">
-  </picture>&nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/02-apps-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/en/02-apps-light.png">
-    <img src="docs/images/en/02-apps-light.png" width="28%" alt="Home Screen pins and isolated app library">
-  </picture>&nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/03-icons-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/en/03-icons-light.png">
-    <img src="docs/images/en/03-icons-light.png" width="28%" alt="App icon and appearance settings">
-  </picture>
-</p>
-
 ---
 
 ## What's New in v0.2.0
