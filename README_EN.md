@@ -37,12 +37,12 @@
 
 ---
 
-## What's New in v0.2.0
+## What's New in v0.2.1
 
-- **Unified Dual-Mode Signing**: Combine 7-day automatic personal Apple ID renewal with reusable Home Screen pins and one-tap `.zip` / `.p12` certificate imports for unlimited installs and batch re-signing, switching modes anytime without losing app data.
-- **Isolated App Clones & Full Snapshots**: Run multiple isolated instances of the same app side by side, and create full app + data snapshots before updates or device transfers for instant rollback.
-- **Sources & On-Device Offline Translation**: Follow standard community repositories with built-in Apple on-device offline translation for foreign release notes and one-tap original toggle.
-- **Bilingual UI & Adaptive Appearance**: Full Simplified Chinese and English localization, native Light and Dark mode parity, and switchable Porcelain and Obsidian app icons. See [Changelog](CHANGELOG.md).
+- **Clean-Room 120Hz Fluid Rounded Swipe Engine**: Sequential one-by-one circular actions (`1 → 2 → 3`), zero-gap multi-row neighbor corner morphing, tap-anywhere dismiss without accidental button triggers, and critically damped anti-flicker physics across every list.
+- **Clean Separation of Re-Sign vs. Install**: In certificate mode, primary row buttons install already-signed IPAs directly without redundant re-signing; re-signing updates the local signed package and lets you choose to install, export, or dismiss.
+- **Accurate Direct-Install Telemetry & Overwrite Fixes**: Tracks real local HTTPS transfer progress (eliminating false completion alerts), refines in-place overwrite and bundle ID preservation, adds first-launch auto-import for bundled certificates, and adds hard timeouts to network and OCSP probes.
+- **GitHub Releases Sources & Container Import Fixes**: Subscribe directly to GitHub Releases repositories with optional Personal Access Token support, cleaner feed previews, and a fix for false executable path errors on real iOS containers. See [Changelog](CHANGELOG.md).
 
 ## Features
 
