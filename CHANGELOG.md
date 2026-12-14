@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.2 (Build 4) - 2026-12-14
+
+### 中文说明
+- **彻底修通外部「分享到 Ouro」直接导入安装**：修复自签/证书签环境下从 Telegram、微信、Safari、系统「文件」分享 `.ipa` 跳转到 Ouro 后无反应的问题，冷启动与热启动均秒弹导入页；同时支持直接分享 `.zip` / `.p12` / `.mobileprovision` 证书包自动预填并识别口令，并自动识别被重命名为 `.zip` 的安装包。
+- **修复内嵌框架应用签名校验失败**：为第三方安装包内的 `.framework` 组件补全完整的资源与配置摘要封签，并自动清理脱壳包残留的商店校验文件，解决含内嵌框架的 `.ipa` 安装时报「系统未通过应用签名校验」的问题。
+- **优化商业单应用分发证书的标识策略**：支持保留原应用标识直接覆盖更新，也可自由切换「独立多开」并存多个分身，不再将不同应用强制改写为同一个标识。
+- **导入页视觉打磨**：未开始安装/还原前隐藏空白灰色进度条与步骤点，失败态错误提示更清晰贴合当前签名模式。
+
+### English
+- **Fixed External "Share to Ouro" Direct Import & Install**: Resolved silent drops when sharing `.ipa` packages from Telegram, WeChat, Safari, or the Files app into Ouro (cold and warm starts). Also supports sharing `.zip` / `.p12` / `.mobileprovision` certificate bundles with automatic password detection, and auto-detects `.ipa` archives renamed as `.zip`.
+- **Fixed Embedded Framework Code-Signing Verification**: Sealed full resource and plist digests on embedded `.framework` bundles and stripped stale App Store verification stubs from decrypted packages, fixing "code signature verification failed" errors during installation.
+- **Improved Commercial Ad-Hoc Distribution Bundle ID Handling**: Preserves each app's original bundle identifier for clean in-place updates while allowing optional multi-instance isolation without forcing distinct apps onto the same identifier.
+- **Import Sheet Polish**: Hides idle progress bars and step indicators until installation begins, and refines mode-aware failure messages.
+
 ## v0.2.1 (Build 3) - 2026-12-09
 
 ### 中文说明

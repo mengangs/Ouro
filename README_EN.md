@@ -37,12 +37,12 @@
 
 ---
 
-## What's New in v0.2.1
+## What's New in v0.2.2
 
-- **Clean-Room 120Hz Fluid Rounded Swipe Engine**: Sequential one-by-one circular actions (`1 → 2 → 3`), zero-gap multi-row neighbor corner morphing, tap-anywhere dismiss without accidental button triggers, and critically damped anti-flicker physics across every list.
-- **Clean Separation of Re-Sign vs. Install**: In certificate mode, primary row buttons install already-signed IPAs directly without redundant re-signing; re-signing updates the local signed package and lets you choose to install, export, or dismiss.
-- **Accurate Direct-Install Telemetry & Overwrite Fixes**: Tracks real local HTTPS transfer progress (eliminating false completion alerts), refines in-place overwrite and bundle ID preservation, adds first-launch auto-import for bundled certificates, and adds hard timeouts to network and OCSP probes.
-- **GitHub Releases Sources & Container Import Fixes**: Subscribe directly to GitHub Releases repositories with optional Personal Access Token support, cleaner feed previews, and a fix for false executable path errors on real iOS containers. See [Changelog](CHANGELOG.md).
+- **Fixed External "Share to Ouro" Direct Import & Install**: Sharing `.ipa` files from Telegram, WeChat, Safari, or the Files app now reliably opens Ouro's import sheet on both cold and warm launches. Sharing `.zip` / `.p12` / `.mobileprovision` certificate bundles pre-fills the certificate importer with automatic password detection.
+- **Fixed Embedded Framework Code-Signing Verification**: Properly seals embedded `.framework` resource and plist digests and cleans stale App Store verification stubs from decrypted packages, resolving installation verification failures on third-party IPAs.
+- **Improved Commercial Ad-Hoc Bundle ID Preservation**: Keeps original bundle identifiers for clean in-place updates while still allowing side-by-side multi-instance installs.
+- **Import Sheet Polish**: Hides idle progress bars and step indicators until installation actually starts, with clearer mode-aware error messages. See [Changelog](CHANGELOG.md).
 
 ## Features
 
