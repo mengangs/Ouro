@@ -37,12 +37,11 @@
 
 ---
 
-## What's New in v0.3.0
+## What's New in v0.3.1
 
-- **Persistent Workspaces & Full Package Customization**: Save non-destructive workspaces with lossless base-IPA upgrades, notes, pins, batch actions, URL scheme filtering, icon repairs, Game Mode, per-extension selection, unsigned patching, and filename templates.
-- **Full Certificate Capability Audit & Encrypted Access Codes**: Inspect 30+ certificate capabilities and local device matches, import from folders, export standard `.zip` bundles or offline end-to-end encrypted access codes, and run deep IPA inspections before signing.
-- **Multi-Target Tweak Injection & Crash-Safe Plugin Loader**: Inject tweaks into main binaries, frameworks, extensions, or Ouro's runtime plugin loader (3-second crash-loop safe mode + three-finger control panel), plus one-tap dylib extraction, jailbreak path remapping, and a visual dependency editor.
-- **Built-In File Workbench, Wireless Transfer & Full Backup**: Includes Plist/streaming hex/asset editors, Wi-Fi HTTP & WebDAV servers, remote WebDAV client, background queue with Live Activity sync, native Liquid Glass Search tab ("Discover"), multi-node direct install, encrypted `.ourobackup` restore, and Face ID App Lock. See [Changelog](CHANGELOG.md).
+- **Fixed Apple ID Sign-In `HTTP 503` Failures**: Apple sign-in and device provisioning handshakes now use isolated single-use HTTP/1.1 (`Connection: close`) TLS connections with automatic physical-interface (`Wi-Fi`/`Cellular`) direct-bypass rescue when TUN proxies or edge keep-alive reuse trigger `503`.
+- **Added "Fixed Route C · SideStore" Preset**: Adds `new.ani.sidestore.io` as a one-tap fixed V3 preset (single-node pinned, zero auto-rotation) and cleans up route verification status wrapping so fingerprints never truncate.
+- **Includes All v0.3.0 Upgrades**: Persistent workspaces, full package customization, 30+ certificate capability inspection & encrypted access codes, multi-target tweak injection & crash-safe plugin loader, built-in file workbench & Wi-Fi HTTP/WebDAV transfer, native Liquid Glass Search tab, `.ourobackup` full backup, and Face ID App Lock. See [Changelog](CHANGELOG.md).
 
 ## Features
 

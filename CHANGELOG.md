@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.1 (Build 6) - 2026-12-15
+
+### 中文说明
+- **修复个人 Apple 账号登录偶发/必现 503 无响应问题**：为 Apple 官方账号登录与设备初始化握手升级为纯 Swift 独立短连接 HTTP/1.1 通道（消除长连接与 HTTP/2 复用触发的边缘 `HTTP 503` 拦截），并在命中代理/网络 503 时自动经物理网卡（无线局域网 / 蜂窝网络）穿透直连救援，大幅提升个人免费账号一次登录成功率。
+- **新增「固定线路 C · SideStore 节点」内置预设**：在「设置 › 验证线路」与登录页直接内置官方社区标准 V3 节点（`new.ani.sidestore.io`），无需手动输入地址即可自由固定选择（保持单节点锁定不自动轮换，保障账号安全）。
+- **验证状态排版优化**：精简登录页与验证线路页的绿色检测状态文案并放宽换行限制，彻底消除延迟与指纹信息被截断成省略号的问题。
+
+### English
+- **Fixed Apple ID Sign-In `HTTP 503` Failures**: Upgraded Apple GrandSlam sign-in and device provisioning handshakes to use clean, isolated single-use HTTP/1.1 (`Connection: close`) TLS connections—eliminating edge `503` drops caused by Keep-Alive/HTTP/2 reuse—with automatic physical-interface (`Wi-Fi`/`Cellular`) direct-bypass rescue when TUN proxies trigger `403/502/503/504`.
+- **Added Built-In "Fixed Route C · SideStore" Preset**: Pre-configured `new.ani.sidestore.io` as a selectable fixed V3 verification route in Settings and the sign-in sheet while strictly preserving single-node pinning (zero auto-rotation).
+- **Refined Route Status Layout**: Shortened healthy probe status lines and expanded line wrapping so latency and device fingerprints are never clipped with ellipses.
+
 ## v0.3.0 (Build 5) - 2026-12-15
 
 ### 中文说明
