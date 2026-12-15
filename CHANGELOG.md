@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.0 (Build 5) - 2026-12-15
+
+### 中文说明
+- **持久化应用工作区与全量精细改包**：支持仅保存为工作区并随时无损更换新版底包，完整保留备注、置顶、手动排序、图标、扩展插件与全部改包开关；新增多选批量重签/导出/删除、移除应用跳转、修复白色与深色图标、游戏模式开关、最低系统版本/Build 号编辑、自定义配置键值、独立移除 Watch 伴侣包、内置扩展逐项勾选、仅修包导出 IPA/TIPA、压缩级别与自定义输出文件名模板。
+- **证书全量权限体检与安装包深度体检**：证书库支持一键查看 X.509 摘要指纹、全量 30+ 项核心能力对照（已具备 / 未包含筛选）与本机设备授权高亮，支持从文件夹导入、导出标准 `.zip` 证书包及端到端离线加密存取码跨设备恢复；导入页与工作区一键深度体检安装包架构、加密态、内置扩展、内嵌框架与证书权限差异。
+- **多目标插件注入、防闪退中控与依赖编辑**：支持将插件定向注入主程序、内置框架、应用扩展或托管至运行时插件加载中控（内置 3 秒闪退自动安全恢复与三指长按控制面板）；支持一键提取应用内第三方动态库、`.deb` 自动匹配关联应用、`.framework`/`.zip` 插件入库、越狱绝对路径自动重映射，以及可视化无损移除/修改主程序动态库依赖。
+- **内置文件工作台、专业编辑器与无线传输**：新增内置文件工作台（流式哈希、加密 ZIP 解压与打包、逐文件勾选清理），内置二进制/XML Plist 可视化编辑、4 KiB 流式十六进制编辑与图片资源浏览器；支持一键开启局域网 HTTP 网页传文件与 WebDAV 服务端、连接远程 Alist/NAS 网盘，以及非阻塞后台处理队列、灵动岛实时进度同步与统一下载管理中心。
+- **多节点测速直装、原生搜索「发现」与安全体验**：新增多节点测速在线直装（自动优先低延迟并支持无缝离线回退）；接入 iOS 26/27 原生 Liquid Glass 搜索位「发现」支持跨源全局搜索、加密软件源与多链接批量订阅及单源启停；新增默认启动页、自由强调色盘、`.ourobackup` 整机流式加密备份还原、开放快捷链接与说明页、冷启动自更新卡片及面容 ID / 密码应用锁。
+
+### English
+- **Persistent App Workspaces & Full Package Customization**: Save apps as non-destructive workspaces and swap in newer base IPAs while preserving notes, pins, manual order, custom icons, tweaks, and all customization toggles. Adds multi-select batch re-sign/export/delete, URL scheme filtering, white/dark icon repair, Game Mode toggle, minimum iOS & build number editing, custom `Info.plist` entries, Watch companion removal, per-extension toggling, unsigned IPA/TIPA patching, compression presets, and custom output filename templates.
+- **Full Certificate Capability Matrix & Deep Package Inspection**: Inspect certificates with X.509 fingerprints, 30+ capability checks (included vs. missing filters), and highlighted local device authorization, plus folder import, standard `.zip` export, and offline end-to-end encrypted access codes. Deeply inspect incoming IPAs for architecture, encryption state, embedded extensions/frameworks, and capability mismatches against your active certificate.
+- **Multi-Target Tweak Injection, Crash-Safe Plugin Loader & Dependency Editor**: Inject tweaks into the main binary, embedded frameworks, app extensions, or Ouro's clean-room runtime plugin loader (with 3-second crash-loop auto safe mode and three-finger hold control panel). Adds one-tap dylib extraction, automatic `.deb` bundle matching, `.framework`/`.zip` tweak intake, jailbreak path remapping, and non-destructive dependency viewing, path editing, and removal.
+- **Built-In File Workbench, Editors & Wireless Transfer**: Manage files on device with streaming SHA-256/MD5 hashing, password-protected ZIP support, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, and an image/asset browser. Includes local Wi-Fi HTTP and WebDAV file servers, remote WebDAV client (Alist/NAS), a non-blocking background processing queue with Live Activity progress, and a unified download center.
+- **Multi-Node Direct Install, Native Search Tab & Security**: Multi-node latency-probed online direct install with automatic failover and seamless offline fallback; native Liquid Glass Search tab ("Discover") with cross-source search, encrypted & batch source subscription, and per-source toggles; customizable startup tab and accent color picker; encrypted `.ourobackup` full workspace backup & restore; open deep links with built-in guide; cold-start self-update sheet; and Face ID / Passcode App Lock.
+
 ## v0.2.2 (Build 4) - 2026-12-14
 
 ### 中文说明

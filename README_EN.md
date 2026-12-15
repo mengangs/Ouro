@@ -37,12 +37,12 @@
 
 ---
 
-## What's New in v0.2.2
+## What's New in v0.3.0
 
-- **Fixed External "Share to Ouro" Direct Import & Install**: Sharing `.ipa` files from Telegram, WeChat, Safari, or the Files app now reliably opens Ouro's import sheet on both cold and warm launches. Sharing `.zip` / `.p12` / `.mobileprovision` certificate bundles pre-fills the certificate importer with automatic password detection.
-- **Fixed Embedded Framework Code-Signing Verification**: Properly seals embedded `.framework` resource and plist digests and cleans stale App Store verification stubs from decrypted packages, resolving installation verification failures on third-party IPAs.
-- **Improved Commercial Ad-Hoc Bundle ID Preservation**: Keeps original bundle identifiers for clean in-place updates while still allowing side-by-side multi-instance installs.
-- **Import Sheet Polish**: Hides idle progress bars and step indicators until installation actually starts, with clearer mode-aware error messages. See [Changelog](CHANGELOG.md).
+- **Persistent Workspaces & Full Package Customization**: Save non-destructive workspaces with lossless base-IPA upgrades, notes, pins, batch actions, URL scheme filtering, icon repairs, Game Mode, per-extension selection, unsigned patching, and filename templates.
+- **Full Certificate Capability Audit & Encrypted Access Codes**: Inspect 30+ certificate capabilities and local device matches, import from folders, export standard `.zip` bundles or offline end-to-end encrypted access codes, and run deep IPA inspections before signing.
+- **Multi-Target Tweak Injection & Crash-Safe Plugin Loader**: Inject tweaks into main binaries, frameworks, extensions, or Ouro's runtime plugin loader (3-second crash-loop safe mode + three-finger control panel), plus one-tap dylib extraction, jailbreak path remapping, and a visual dependency editor.
+- **Built-In File Workbench, Wireless Transfer & Full Backup**: Includes Plist/streaming hex/asset editors, Wi-Fi HTTP & WebDAV servers, remote WebDAV client, background queue with Live Activity sync, native Liquid Glass Search tab ("Discover"), multi-node direct install, encrypted `.ourobackup` restore, and Face ID App Lock. See [Changelog](CHANGELOG.md).
 
 ## Features
 
