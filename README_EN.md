@@ -47,16 +47,16 @@
 
 | Feature | Details |
 | --- | --- |
-| **Dual-Mode Signing** | Use a free personal Apple ID with automatic 7-day on-device renewal, or import your own signing certificate for unlimited Home Screen installs inside the same library. |
-| **Reusable Home Screen Pins** | Pin your most used apps to the Home Screen under a free personal account and swap them anytime without consuming extra weekly App IDs. |
-| **Isolated App Clones** | Keep multiple independent copies of the same app side by side with completely separate accounts, logins, and caches. |
-| **One-Tap Certificate Import** | Automatically detects `.p12`, profile, and password inside standard `.zip` bundles, checks device compatibility up front, and batch re-signs your library when renewing certificates. |
-| **Full Snapshots & Rollback** | Archive an app together with all local container data before updating or switching devices, then roll back cleanly in seconds if a new release misbehaves. |
-| **Sources & Offline Translation** | Follow community repositories for version updates and translate descriptions and release notes offline on device with an instant original toggle. |
-| **Renewal Dial & Early Alerts** | Track remaining signature validity, weekly App ID quota, and local channel health at a glance, backed by Lock Screen widgets and early renewal reminders. |
-| **Local-First Privacy** | All signing and container isolation run locally on your iPhone. Apple ID credentials remain in iOS Keychain and talk directly to Apple services. |
+| **Dual-Mode & 3-Track Direct Install** | Manage free 7-day personal Apple ID renewal and unlimited certificate signing side by side with zero-loss mode switching. Certificate mode supports Local Wireless, Multi-Node Latency-Probed Online OTA, and Offline Local Install with automatic failover. |
+| **Persistent Workspaces & Full Customization** | Preserves untouched base IPAs with non-destructive overrides, lossless base IPA upgrades, notes, pins, manual sorting, and batch actions. Customize display name, icon, bundle ID, version/build, URL schemes, white/dark icon repair, Game Mode, minimum iOS, custom `Info.plist` keys, Watch removal, per-extension toggles, compression, filename templates, and unsigned `IPA`/`TIPA` export. |
+| **Multi-Target Tweaks & Crash-Safe Loader** | Supports `.dylib`/`.deb`/`.framework`/`.zip` tweaks, automatic `.deb` app matching, one-tap dylib extraction, jailbreak path remapping, and visual Mach-O dependency editing. Inject into main binaries, frameworks, extensions, or Ouro's clean-room runtime loader (3-second crash-loop auto safe mode + three-finger control panel). |
+| **Certificate Capability Matrix & Access Codes** | Import `.zip` bundles, individual files, or folders, and export standard `.zip` bundles. Inspect 30+ capabilities (included vs. missing), real-time revocation, device authorization, and IPA capability mismatches, plus offline end-to-end encrypted access codes and one-tap batch re-signing. |
+| **Reusable Home Screen Pins & Isolated Clones** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container while pinning everyday apps to the Home Screen and swapping them without burning extra weekly App IDs, backed by instant snapshots and rollback. |
+| **Built-In File Workbench, Editors & Transfer** | Manage downloads, inbox, workspaces, outputs, tweaks, and clone data with streaming hashes, password-protected ZIPs, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, an image/asset browser, Wi-Fi HTTP/WebDAV servers, and a remote Alist/NAS WebDAV client. |
+| **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, per-source toggles, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
+| **Full Backup, Background Queue & Privacy** | Export/restore modular encrypted `.ourobackup` archives, offload signing/packaging to a non-blocking background queue synced to Dynamic Island, and protect access with Face ID / Passcode App Lock and open deep links. Everything runs locally on your iPhone. |
 
-Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, and includes switchable **Porcelain** and **Obsidian** app icons.
+Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, and offers customizable startup tabs, accent colors, and **Porcelain / Obsidian** app icons.
 
 ## Signing Modes
 
@@ -100,7 +100,7 @@ Personal-account on-device installation and renewal route local traffic to `10.7
 
 | Proxy App | Minimum Version | Setup Path |
 | --- | --- | --- |
-| **Shadowrocket** | Latest | `Settings › Other › Include Route 10.7.0.1/32`, then reconnect |
+| **Shadowrocket** | `2.2.93+` | `Settings › Other › Include Route 10.7.0.1/32`, then reconnect |
 | **Egern** | Current | `Settings › Virtual Interface › Hairpin Addresses`, add `10.7.0.1` |
 | **Karing** | `1.2.4.862+` | `Settings › TUN › Loopback Address`, set `10.7.0.1` |
 | **Loon** | `3.5.3 (Build 1007)+` | Enable the `.lpx` plugin snippet below and reconnect |
@@ -196,11 +196,24 @@ Create a snapshot from the app menu before installing the update. Ouro archives 
 </details>
 
 <details>
-<summary><b>On-device renewal says the local channel cannot be reached. What should I check?</b></summary>
+<summary><b>On-device renewal cannot reach the local channel or pauses around 90%–95%. What should I do?</b></summary>
 
-- Confirm LocalDevVPN is connected, or that your daily proxy has `10.7.0.1` loopback enabled as shown in [Loopback Setup](#loopback-setup), with Wi-Fi enabled.
+- Confirm LocalDevVPN is connected, or that your daily proxy (Shadowrocket 2.2.93+, Surge, Clash Mi, etc.) has `10.7.0.1` loopback enabled as shown in [Loopback Setup](#loopback-setup), and prefer **Wi-Fi** (cellular networks frequently restrict iOS loopback tunnels).
+- When self-renewing Ouro itself, pausing near **90%** is normal while iOS replaces the running foreground app—briefly **return to the Home Screen** so iOS completes the icon refresh while Ouro keeps the tunnel alive in the background.
 - If using a proxy app, check whether `include-all-networks` or IPv6 virtual interface settings are interfering.
 - If your device pairing expired after a passcode change or restore, re-pair once following the in-app guide.
+</details>
+
+<details>
+<summary><b>Does in-app self-update overwrite Ouro or install a duplicate? How do I change the default install mode?</b></summary>
+
+In Certificate mode, Ouro's in-app self-update defaults to **Overwrite Ouro** (preserving your running bundle identifier along with all certificates, apps, and workspaces), with an explicit **Install Side-by-Side** option on the update card. For all other imported IPAs, configure **Settings › Signing & Import Preferences › Default Install Mode** (Overwrite vs. Side-by-Side).
+</details>
+
+<details>
+<summary><b>Why do some third-party repositories show "Proprietary Encrypted Source"?</b></summary>
+
+Ouro supports standard AltStore / SideStore (v1/v2), GitHub Releases, standard `{"appstore": [...]}` catalogs, and open community `source[...]` encoded feeds. A few third-party repositories encrypt their catalog using a private cipher locked to one specific signing tool; Ouro detects these and asks for a standard JSON or open feed link instead of failing with a confusing error.
 </details>
 
 <details>
