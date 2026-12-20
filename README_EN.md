@@ -37,11 +37,11 @@
 
 ---
 
-## What's New in v0.3.1
+## What's New in v0.3.2
 
-- **Fixed Apple ID Sign-In `HTTP 503` Failures**: Apple sign-in and device provisioning handshakes now use isolated single-use HTTP/1.1 (`Connection: close`) TLS connections with automatic physical-interface (`Wi-Fi`/`Cellular`) direct-bypass rescue when TUN proxies or edge keep-alive reuse trigger `503`.
-- **Added "Fixed Route C · SideStore" Preset**: Adds `new.ani.sidestore.io` as a one-tap fixed V3 preset (single-node pinned, zero auto-rotation) and cleans up route verification status wrapping so fingerprints never truncate.
-- **Includes All v0.3.0 Upgrades**: Persistent workspaces, full package customization, 30+ certificate capability inspection & encrypted access codes, multi-target tweak injection & crash-safe plugin loader, built-in file workbench & Wi-Fi HTTP/WebDAV transfer, native Liquid Glass Search tab, `.ourobackup` full backup, and Face ID App Lock. See [Changelog](CHANGELOG.md).
+- **In-Place Self-Update Overwrite & Default Install Mode**: Certificate-mode in-app updates now default to overwriting your running Ouro instance while preserving all data and certificates (with an optional Side-by-Side toggle), and Settings now exposes a clear Overwrite / Side-by-Side default install mode picker.
+- **95% Self-Renewal Resilience & Session Protection**: Extends finalization stall tolerance to 150s, keeps the screen awake and holds an iOS background task for smooth 90% Home Screen handoff, pre-checks loopback before contacting Apple Portal so cellular/offline failures never drop your session, and defaults "Auto-Renew on Wi-Fi Only" to ON.
+- **Multi-Tool Loopback Guide & Source Parser Fixes**: Built-in Loopback Setup guide with one-tap copy for LocalDevVPN, StosVPN, Shadowrocket 2.2.93+ (`10.7.0.1/32`), Surge, and Clash Mi (`loopback-address: 10.7.0.1`); improved `{"appstore": ...}` source parsing and clear proprietary-encryption notices. See [Changelog](CHANGELOG.md).
 
 ## Features
 

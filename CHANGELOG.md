@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.2 (Build 7) - 2026-12-20
+
+### 中文说明
+- **自更新默认原地覆盖 + 全局默认安装策略**：证书模式下应用内自更新默认锁定当前 Ouro 应用标识原地覆盖安装（完整保留所有应用数据、工作区与证书），同时在更新卡提供「覆盖当前 Ouro / 独立多开安装」切换；「设置 › 签名与导入偏好」新增清晰的「默认安装策略」分段设置（覆盖原应用 / 独立多开）。
+- **个人免费账号自续签 95% 交接优化与防掉登录保护**：底层本机安装桥接放宽 80%+ 系统替换阶段停滞容忍上限至 150 秒并补齐 `PackageType`，续签/安装期间自动保持屏幕常亮并申请后台保活窗口，确保进度接近 90% 时切回主屏幕完成交接不断连；手动续签改为先校验本地回环通道再请求 Apple 服务，彻底避免 5G 蜂窝或回环未开时误触发会话失效导致掉登录；新配置默认开启「仅连接 Wi-Fi 时自动续签」，并明确快捷指令自动化手动创建提示。
+- **多工具本地回环配置指南**：新增内置「本地回环配置」指南页，完整覆盖 **LocalDevVPN / StosVPN**、**Shadowrocket（2.2.93+ 包含路由 `10.7.0.1/32`）**、**Surge（回环模块）** 与 **Clash Mi（`loopback-address: 10.7.0.1`）**，支持一键复制与 Wi-Fi/90% 交接说明。
+- **软件源格式兼容增强**：新增兼容 `{"appstore": [...]}` 数组及加密嵌套字符串软件源封装；遇到仅限第三方工具读取的私有加密密文源时，改为明确提示加密格式不兼容而非误报「软件源缺少应用列表」。
+
+### English
+- **In-Place Self-Update Overwrite & Default Install Mode**: Certificate-mode in-app self-updates now default to overwriting the currently running Ouro bundle identifier in place (preserving all apps, workspaces, and certificates) with an explicit Overwrite / Side-by-Side selector on the update sheet; added a clear "Default Install Mode" segmented control (Overwrite / Side-by-Side) in Signing & Import Preferences.
+- **Personal Account 95% Self-Renewal Resilience & Session Protection**: Extended the local `installd` finalization stall window (80%+) to 150s with `PackageType = Developer`, enabled screen-awake + iOS `beginBackgroundTask` keep-alive so briefly returning to the Home Screen around 90% completes handoff cleanly, and moved loopback pre-checks before Apple Developer Portal calls so offline/cellular attempts never invalidate your cached session. Fresh installs now default "Auto-Renew on Wi-Fi Only" to ON with clearer Shortcuts automation guidance.
+- **Multi-Tool Loopback VPN Guide**: Added a built-in Loopback Setup sheet covering **LocalDevVPN / StosVPN**, **Shadowrocket 2.2.93+** (`10.7.0.1/32`), **Surge** (loopback module), and **Clash Mi** (`loopback-address: 10.7.0.1`) with one-tap copy pills.
+- **Improved Software Source Compatibility**: Supports top-level `{"appstore": [...]}` arrays and encoded string envelopes, and reports a clear proprietary-encryption notice instead of a misleading "missing app list" error on client-locked encrypted feeds.
+
 ## v0.3.1 (Build 6) - 2026-12-15
 
 ### 中文说明
