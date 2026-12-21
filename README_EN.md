@@ -37,11 +37,10 @@
 
 ---
 
-## What's New in v0.3.3
+## What's New in v0.3.4
 
-- **Fixed Container App Launch Failures & Non-Sticky Return**: Preflight now detects distribution-signed hosts and external-sideloader certificate mismatches before launch with one-tap "Install Personal-Signed Ouro" and "Pin to Home Screen" actions, alongside clearer failure diagnostics. Reopening Ouro after closing a container app now returns directly to the Ouro Home screen by default (with an opt-in "Resume Last Container App" toggle in Settings).
-- **Cleaner Home Signed-App Rows & Pull-to-Refresh Updates**: Shortened Home signed-app subtitles to prevent ellipsis clipping, separated `Reinstall` / `Install` / highlighted `Update` action pills, and wired Home pull-to-refresh to check enabled software sources automatically.
-- **Customizable Tab Bar & Two-Level Settings**: Reorder primary bottom tabs and toggle iOS 26/27 scroll-down tab bar minimization under **Settings › Appearance & Layout › Tab Bar**. Reorganized Settings into clean two-level hubs (cutting top-level rows in half) and added `Bundle ID` hints beside identifier inputs. See [Changelog](CHANGELOG.md).
+- **Readable Software Source URL Formatting**: Formats GitHub Raw, jsDelivr, Gist, GitLab, Gitee, and custom-domain repository URLs into concise readable paths (e.g., `GitHub · owner / repo / file.json`) instead of clipped hostnames, with long-press copy for full URLs.
+- **Hideable "Source News" Section**: Hide repository news in one tap from the Source News header, or toggle "Show Source News" anytime from the Discover `+` menu or **Settings › Appearance & Layout** to keep the app catalog front and center. See [Changelog](CHANGELOG.md).
 
 ## Features
 
@@ -53,7 +52,7 @@
 | **Certificate Capability Matrix & Access Codes** | Import `.zip` bundles, individual files, or folders, and export standard `.zip` bundles. Inspect 30+ capabilities (included vs. missing), real-time revocation, device authorization, and IPA capability mismatches, plus offline end-to-end encrypted access codes and one-tap batch re-signing. |
 | **Reusable Home Screen Pins & Isolated Clones** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container while pinning everyday apps to the Home Screen and swapping them without burning extra weekly App IDs, backed by instant snapshots and rollback. |
 | **Built-In File Workbench, Editors & Transfer** | Manage downloads, inbox, workspaces, outputs, tweaks, and clone data with streaming hashes, password-protected ZIPs, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, an image/asset browser, Wi-Fi HTTP/WebDAV servers, and a remote Alist/NAS WebDAV client. |
-| **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, per-source toggles, automatic Home pull-to-refresh update detection with 1-tap overwrite updates, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
+| **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, readable short-path URL formatting, toggleable Source News visibility, per-source toggles, automatic Home pull-to-refresh update detection with 1-tap overwrite updates, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
 | **Full Backup, Background Queue & Privacy** | Export/restore modular encrypted `.ourobackup` archives, offload signing/packaging to a non-blocking background queue synced to Dynamic Island, and protect access with Face ID / Passcode App Lock and open deep links. Everything runs locally on your iPhone. |
 
 Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, features a clean two-level Settings architecture, and offers customizable bottom tab bar order/minimization, startup tabs, accent colors, and **Porcelain / Obsidian** app icons.

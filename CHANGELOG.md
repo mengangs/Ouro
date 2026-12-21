@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.4 (Build 9) - 2026-12-21
+
+### 中文说明
+- **优化已订阅软件源链接展示**：智能识别 GitHub Raw、jsDelivr、Gist、GitLab、Gitee 与常见域名源，在「发现」页独立清晰呈现可读短路径（如 `GitHub · owner / repo / file.json`），彻底告别 `raw.githubusercontent.c...` 截断，并支持长按一键复制完整源链接。
+- **支持一键隐藏「源动态」板块**：在「源动态」区标题右侧新增「隐藏」快捷入口，同时在「发现」页右上角 `+` 菜单及「设置 › 外观与布局」中提供持久化的「显示源动态」开关，隐藏后可直接将应用目录置顶首屏。
+
+### English
+- **Readable Software Source URL Formatting**: Automatically formats GitHub Raw, jsDelivr, Gist, GitLab, Gitee, and custom-domain repository URLs into concise, multi-line readable paths (e.g., `GitHub · owner / repo / file.json`) without clipping into `raw.githubusercontent.c...`, plus long-press context menu to copy the full URL.
+- **Toggleable "Source News" Section**: Added a quick "Hide" action directly in the Source News section header alongside a persistent "Show Source News" toggle in the Discover `+` menu and **Settings › Appearance & Layout**, letting you bring the app catalog straight to the top.
+
 ## v0.3.3 (Build 8) - 2026-12-21
 
 ### 中文说明
