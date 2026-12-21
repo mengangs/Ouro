@@ -37,11 +37,11 @@
 
 ---
 
-## What's New in v0.3.2
+## What's New in v0.3.3
 
-- **In-Place Self-Update Overwrite & Default Install Mode**: Certificate-mode in-app updates now default to overwriting your running Ouro instance while preserving all data and certificates (with an optional Side-by-Side toggle), and Settings now exposes a clear Overwrite / Side-by-Side default install mode picker.
-- **95% Self-Renewal Resilience & Session Protection**: Extends finalization stall tolerance to 150s, keeps the screen awake and holds an iOS background task for smooth 90% Home Screen handoff, pre-checks loopback before contacting Apple Portal so cellular/offline failures never drop your session, and defaults "Auto-Renew on Wi-Fi Only" to ON.
-- **Multi-Tool Loopback Guide & Source Parser Fixes**: Built-in Loopback Setup guide with one-tap copy for LocalDevVPN, StosVPN, Shadowrocket 2.2.93+ (`10.7.0.1/32`), Surge, and Clash Mi (`loopback-address: 10.7.0.1`); improved `{"appstore": ...}` source parsing and clear proprietary-encryption notices. See [Changelog](CHANGELOG.md).
+- **Fixed Container App Launch Failures & Non-Sticky Return**: Preflight now detects distribution-signed hosts and external-sideloader certificate mismatches before launch with one-tap "Install Personal-Signed Ouro" and "Pin to Home Screen" actions, alongside clearer failure diagnostics. Reopening Ouro after closing a container app now returns directly to the Ouro Home screen by default (with an opt-in "Resume Last Container App" toggle in Settings).
+- **Cleaner Home Signed-App Rows & Pull-to-Refresh Updates**: Shortened Home signed-app subtitles to prevent ellipsis clipping, separated `Reinstall` / `Install` / highlighted `Update` action pills, and wired Home pull-to-refresh to check enabled software sources automatically.
+- **Customizable Tab Bar & Two-Level Settings**: Reorder primary bottom tabs and toggle iOS 26/27 scroll-down tab bar minimization under **Settings › Appearance & Layout › Tab Bar**. Reorganized Settings into clean two-level hubs (cutting top-level rows in half) and added `Bundle ID` hints beside identifier inputs. See [Changelog](CHANGELOG.md).
 
 ## Features
 
@@ -53,10 +53,10 @@
 | **Certificate Capability Matrix & Access Codes** | Import `.zip` bundles, individual files, or folders, and export standard `.zip` bundles. Inspect 30+ capabilities (included vs. missing), real-time revocation, device authorization, and IPA capability mismatches, plus offline end-to-end encrypted access codes and one-tap batch re-signing. |
 | **Reusable Home Screen Pins & Isolated Clones** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container while pinning everyday apps to the Home Screen and swapping them without burning extra weekly App IDs, backed by instant snapshots and rollback. |
 | **Built-In File Workbench, Editors & Transfer** | Manage downloads, inbox, workspaces, outputs, tweaks, and clone data with streaming hashes, password-protected ZIPs, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, an image/asset browser, Wi-Fi HTTP/WebDAV servers, and a remote Alist/NAS WebDAV client. |
-| **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, per-source toggles, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
+| **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, per-source toggles, automatic Home pull-to-refresh update detection with 1-tap overwrite updates, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
 | **Full Backup, Background Queue & Privacy** | Export/restore modular encrypted `.ourobackup` archives, offload signing/packaging to a non-blocking background queue synced to Dynamic Island, and protect access with Face ID / Passcode App Lock and open deep links. Everything runs locally on your iPhone. |
 
-Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, and offers customizable startup tabs, accent colors, and **Porcelain / Obsidian** app icons.
+Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, features a clean two-level Settings architecture, and offers customizable bottom tab bar order/minimization, startup tabs, accent colors, and **Porcelain / Obsidian** app icons.
 
 ## Signing Modes
 
@@ -103,7 +103,7 @@ Personal-account on-device installation and renewal route local traffic to `10.7
 | **Shadowrocket** | `2.2.93+` | `Settings › Other › Include Route 10.7.0.1/32`, then reconnect |
 | **Egern** | Current | `Settings › Virtual Interface › Hairpin Addresses`, add `10.7.0.1` |
 | **Karing** | `1.2.4.862+` | `Settings › TUN › Loopback Address`, set `10.7.0.1` |
-| **Loon** | `3.5.3 (Build 1007)+` | Enable the `.lpx` plugin snippet below and reconnect |
+| **Loon** | `3.5.3 (Build 1007)` only | Enable the `.lpx` plugin snippet below and reconnect (newer Loon releases removed local loopback) |
 | **Surge** | iOS `5.23.0+` | Enable Enhanced Mode (VIF), merge `[General]` and `[IP Rewrite]` below |
 | **Quantumult X** | Current | Add `reflected_routes = 10.7.0.1/32` under `[general]` and reconnect |
 | **Stash / Clash Mi** | mihomo core | Add `tun.loopback-address: [10.7.0.1]` via override and reconnect |
@@ -112,7 +112,7 @@ Personal-account on-device installation and renewal route local traffic to `10.7
 <details>
 <summary><b>Show Loon / Surge / Egern / Quantumult X / Stash / Clash Mi / sing-box snippets</b></summary>
 
-**Loon (enable as `.lpx` plugin, `3.5.3 / Build 1007+`):**
+**Loon (`3.5.3 / Build 1007` only as `.lpx` plugin; newer versions removed loopback):**
 ```ini
 #!name=Local Loopback Channel
 #!loon_version=3.5.3(1007)
@@ -202,6 +202,13 @@ Create a snapshot from the app menu before installing the update. Ouro archives 
 - When self-renewing Ouro itself, pausing near **90%** is normal while iOS replaces the running foreground app—briefly **return to the Home Screen** so iOS completes the icon refresh while Ouro keeps the tunnel alive in the background.
 - If using a proxy app, check whether `include-all-networks` or IPv6 virtual interface settings are interfering.
 - If your device pairing expired after a passcode change or restore, re-pair once following the in-app guide.
+</details>
+
+<details>
+<summary><b>Why does launching an app inside the container say "Align Device Signing Certificate", and how do I return to Ouro Home?</b></summary>
+
+- **Certificate / Sandbox Alignment**: On stock iOS, launching apps inside Ouro's container requires the Ouro host itself to be signed with the **same personal development certificate** (with debugging eligibility) used to sign the container app. If Ouro was originally installed via a desktop sideloader or distribution certificate, tap **"Install Personal-Signed Ouro"** from the alert to align certificates, or tap **"Pin to Home Screen"** to run the app as a standalone icon.
+- **Returning to Ouro Home**: Starting in `v0.3.3`, container launches are one-shot by default—closing the app and reopening Ouro takes you straight back to the Ouro Home screen. If you prefer resuming the previous container app automatically, enable **Settings › Signing & Channels › Resume Last Container App**.
 </details>
 
 <details>

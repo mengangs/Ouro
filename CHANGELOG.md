@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.3 (Build 8) - 2026-12-21
+
+### 中文说明
+- **修复容器内应用无法直接启动与异常提示模糊的问题**：启动前自动核验当前 Ouro 主程序的签名权限与本机证书一致性（识别分发证书受系统沙盒限制、以及外部工具安装导致与 Ouro 内部证书不一致两类常见原因），直接提供「一键安装个人自签版 Ouro」与「固定到主屏幕运行」指引；同步细化容器加载失败原因提示、优化旧版应用二进制保护页适配并自动补全内嵌动态库可执行权限。
+- **容器启动默认返回主界面（不再锁死在上次应用）**：关闭容器内打开的应用并重新打开 Ouro 时，现在默认直接回到 Ouro 主界面，方便随时切换其他应用或管理分身；如需保持「每次继续上次打开的容器应用」，可在「设置 › 签名与通道设置」中按需开启。
+- **首页已签名应用排版精简、状态按钮清晰分化与下拉联动查更**：精简已签名应用副标题避免长证书名被截断成 `...`；已安装应用右侧改为「重装」，待安装显示「安装」，检测到软件源新版后自动切换为高亮「更新」支持一键下载覆盖更新；首页下拉刷新现在会自动同步检测已启用软件源的新版本。
+- **新增自定义底栏与设置页二级归类重构**：在「设置 › 外观与布局 › 底栏设置」中支持自定义底部主标签排列顺序，并可自由开关 iOS 26/27「滚动时自动收起底栏」；设置首页重构为清晰的二级归类结构（通道与签名偏好、文件与传输、外观与布局），顶层入口由 25+ 项精简至 12 项，清爽直观且零功能删减。
+- **细节打磨**：导入与工作区改包页的「应用标识 / 自定义标识」旁新增清晰 `Bundle ID` 标注；本地回环指南补充 Loon 仅 `3.5.3` 版本支持本地回环说明。
+
+### English
+- **Fixed Container App Launch Failures & Diagnostic Clarity**: Preflight now validates both `get-task-allow` sandbox eligibility and certificate alignment between the installed Ouro host and locally signed container apps—catching distribution-signed hosts and external-sideloader certificate mismatches before launch with direct "Install Personal-Signed Ouro" and "Pin to Home Screen" actions. Also refines container load error messages, upgrades legacy `LC_DYLD_INFO_ONLY` guard-page patching, and ensures embedded libraries carry `0755` execute permissions after signing.
+- **Non-Sticky Container Launch by Default**: Closing a container app and reopening Ouro now returns cleanly to the Ouro Home screen by default instead of trapping you in the last app; users who prefer resuming the previous container app can opt in under **Settings › Signing & Channels › Resume Last Container App**.
+- **Cleaner Home Signed-App Rows & Pull-to-Refresh Update Checks**: Shortened Home signed-app subtitles so long certificate names no longer clip with `...`, differentiated trailing action pills (`Reinstall` vs. `Install` vs. highlighted `Update`), and hooked Home pull-to-refresh into enabled software sources so newly published versions appear immediately for 1-tap overwrite updates.
+- **Customizable Bottom Tab Bar & Streamlined Settings Hierarchy**: Reorder the primary bottom tabs and toggle iOS 26/27 scroll-down tab bar minimization under **Settings › Appearance & Layout › Tab Bar**. Reorganized Settings into clean two-level hubs (Install Channel & Signing, Files & Transfer, Appearance & Layout), cutting top-level rows in half while keeping every feature one tap away.
+- **Polish**: Added explicit `Bundle ID` labels next to app identifier inputs in import & workspace editors, and clarified that Loon local loopback is supported specifically in version `3.5.3`.
+
 ## v0.3.2 (Build 7) - 2026-12-20
 
 ### 中文说明
