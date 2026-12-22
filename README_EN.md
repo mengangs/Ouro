@@ -37,10 +37,11 @@
 
 ---
 
-## What's New in v0.3.4
+## What's New in v0.3.5
 
-- **Readable Software Source URL Formatting**: Formats GitHub Raw, jsDelivr, Gist, GitLab, Gitee, and custom-domain repository URLs into concise readable paths (e.g., `GitHub · owner / repo / file.json`) instead of clipped hostnames, with long-press copy for full URLs.
-- **Hideable "Source News" Section**: Hide repository news in one tap from the Source News header, or toggle "Show Source News" anytime from the Discover `+` menu or **Settings › Appearance & Layout** to keep the app catalog front and center. See [Changelog](CHANGELOG.md).
+- **Update-Safe Certificate Vault & Auto-Resign Export**: Mirrors a hardware-protected key anchor alongside Keychain so imported certificates survive cross-signer updates; exporting a signed IPA after cache cleanup now re-signs transparently from the preserved original package, and certificate details display a clean copyable `Bundle ID`.
+- **Zero-Folder Home Screen Pins & Container Crash Guards**: Free personal accounts now embed pinned apps directly inside `OuroStub` with zero manual folder picking; container runtime adds `BGTaskScheduler` crash guards, system XPC host-identity handshakes, readable exception diagnostics, and 1-tap "Retry with Host Bundle ID".
+- **Full 4-Tab Bar Reordering, Cloud Revocation & Compact Polish**: Reorder all 4 tabs including Discover, revoke any cloud personal development certificate or export your device pairing file in one tap, keep Discover category filters intact across source switches, enjoy clean "Installed" pills with lightweight auto-dismissing Toasts, and view full certificate diagnostics above the fold with a compacted timepiece header. See [Changelog](CHANGELOG.md).
 
 ## Features
 
@@ -49,13 +50,13 @@
 | **Dual-Mode & 3-Track Direct Install** | Manage free 7-day personal Apple ID renewal and unlimited certificate signing side by side with zero-loss mode switching. Certificate mode supports Local Wireless, Multi-Node Latency-Probed Online OTA, and Offline Local Install with automatic failover. |
 | **Persistent Workspaces & Full Customization** | Preserves untouched base IPAs with non-destructive overrides, lossless base IPA upgrades, notes, pins, manual sorting, and batch actions. Customize display name, icon, bundle ID, version/build, URL schemes, white/dark icon repair, Game Mode, minimum iOS, custom `Info.plist` keys, Watch removal, per-extension toggles, compression, filename templates, and unsigned `IPA`/`TIPA` export. |
 | **Multi-Target Tweaks & Crash-Safe Loader** | Supports `.dylib`/`.deb`/`.framework`/`.zip` tweaks, automatic `.deb` app matching, one-tap dylib extraction, jailbreak path remapping, and visual Mach-O dependency editing. Inject into main binaries, frameworks, extensions, or Ouro's clean-room runtime loader (3-second crash-loop auto safe mode + three-finger control panel). |
-| **Certificate Capability Matrix & Access Codes** | Import `.zip` bundles, individual files, or folders, and export standard `.zip` bundles. Inspect 30+ capabilities (included vs. missing), real-time revocation, device authorization, and IPA capability mismatches, plus offline end-to-end encrypted access codes and one-tap batch re-signing. |
-| **Reusable Home Screen Pins & Isolated Clones** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container while pinning everyday apps to the Home Screen and swapping them without burning extra weekly App IDs, backed by instant snapshots and rollback. |
+| **Certificate Capability Matrix & Access Codes** | Import `.zip` bundles, individual files, or folders, and export standard `.zip` bundles with update-safe hardware-protected key persistence. Inspect 30+ capabilities, clean copyable `Bundle ID`, real-time revocation, device authorization, and IPA mismatches, plus 1-tap cloud certificate revocation, pairing file export, encrypted access codes, and batch re-signing. |
+| **Reusable Home Screen Pins & Isolated Clones** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container (with crash guards, readable exception diagnostics, and 1-tap host-identity retry) while pinning everyday apps directly to the Home Screen with zero manual folder setup and swapping them without burning extra weekly App IDs, backed by instant snapshots and rollback. |
 | **Built-In File Workbench, Editors & Transfer** | Manage downloads, inbox, workspaces, outputs, tweaks, and clone data with streaming hashes, password-protected ZIPs, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, an image/asset browser, Wi-Fi HTTP/WebDAV servers, and a remote Alist/NAS WebDAV client. |
 | **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, readable short-path URL formatting, toggleable Source News visibility, per-source toggles, automatic Home pull-to-refresh update detection with 1-tap overwrite updates, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
 | **Full Backup, Background Queue & Privacy** | Export/restore modular encrypted `.ourobackup` archives, offload signing/packaging to a non-blocking background queue synced to Dynamic Island, and protect access with Face ID / Passcode App Lock and open deep links. Everything runs locally on your iPhone. |
 
-Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, features a clean two-level Settings architecture, and offers customizable bottom tab bar order/minimization, startup tabs, accent colors, and **Porcelain / Obsidian** app icons.
+Ouro supports **English** and **Simplified Chinese**, adapts to system Light and Dark appearance, features a clean two-level Settings architecture, and offers full 4-tab bar reordering/minimization, startup tabs, accent colors, and **Porcelain / Obsidian** app icons.
 
 ## Signing Modes
 
@@ -207,7 +208,7 @@ Create a snapshot from the app menu before installing the update. Ouro archives 
 <summary><b>Why does launching an app inside the container say "Align Device Signing Certificate", and how do I return to Ouro Home?</b></summary>
 
 - **Certificate / Sandbox Alignment**: On stock iOS, launching apps inside Ouro's container requires the Ouro host itself to be signed with the **same personal development certificate** (with debugging eligibility) used to sign the container app. If Ouro was originally installed via a desktop sideloader or distribution certificate, tap **"Install Personal-Signed Ouro"** from the alert to align certificates, or tap **"Pin to Home Screen"** to run the app as a standalone icon.
-- **Returning to Ouro Home**: Starting in `v0.3.3`, container launches are one-shot by default—closing the app and reopening Ouro takes you straight back to the Ouro Home screen. If you prefer resuming the previous container app automatically, enable **Settings › Signing & Channels › Resume Last Container App**.
+- **Returning to Ouro Home**: Starting in `v0.3.3`, container launches are one-shot by default—closing the app and reopening Ouro takes you straight back to the Ouro Home screen. If you prefer resuming the previous container app automatically, enable **Settings › Signing & Channels › Resume Last Container App**. If a guest crashes on launch, Ouro trips its breaker with a readable diagnosis and a 1-tap **"Retry with Host Bundle ID"** option.
 </details>
 
 <details>

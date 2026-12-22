@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.3.5 (Build 10) - 2026-12-22
+
+### 中文说明
+- **根治覆盖更新后签名证书丢失或无法解密问题**：新增私有目录硬件保护密钥锚点并补全通配钥匙串访问组，确保跨工具或跨版本覆盖更新 Ouro 时已导入证书持久保留不丢失；如旧版本升级时钥匙串已被清除，也会给出清晰的重新导入提示。
+- **修复免费个人账号固定到主屏幕（OuroStub）找不到目录的问题**：无需在系统「文件」App 中手动寻找「我的 iPhone › Ouro」，免费账号下固定到主屏幕时自动内嵌客体应用并使用独立沙盒目录，即装即用且 7 天续签保留数据。
+- **容器运行时稳定性加固与启动诊断升级**：自动拦截未授权后台任务注册引发的崩溃、透传系统服务宿主标识并捕获完整异常根因；触发保护熔断时直接提供一键「以宿主标识重试」，首次从容器启动应用时补充一次性切壳说明。
+- **清理缓存后导出已签安装包自动补签**：开启安装后自动清理缓存时，后续仍可直接点击「导出已签 IPA」，Ouro 将自动从保留的原始安装包快速重新签名并导出，不再报错拦截。
+- **发现页分类切换优化与全 4 项底栏自由排序**：切换单个软件源时自动重置失效分类并保留分类栏与一键「显示全部分类」，过滤测试版幽灵分类；「设置 › 外观与布局 › 底栏设置」现支持将「发现」在内的全部 4 个底栏标签自由拖拽排序。
+- **个人签云端证书吊销、配对文件直出与证书详情优化**：个人签「证书管理」为所有云端开发证书提供一键「吊销」按钮；证书页与设置页新增一键「导出本机配对文件」；证书详情自动剥离 Team ID 前缀，清晰展示并一键复制纯净 `Bundle ID`。
+- **首页交互与证书页视觉打磨**：首页与已签列表已安装按钮统一精简为「已安装」（点击仍可直接重装），长按菜单改为「重新安装至主屏幕」，操作完成提示升级为底部自动消隐轻量横幅；证书页上部周期表盘紧凑化重构，首屏直接完整呈现「证书与直装体检」核心信息。
+
+### English
+- **Persistent Certificate Vault Across App Updates**: Mirrors a hardware-protected key anchor alongside Keychain and emits wildcard-compatible `keychain-access-groups` so imported signing certificates survive in-place updates across signing tools, with clear actionable recovery guidance if an older upgrade already cleared Keychain.
+- **Zero-Folder Home Screen Pins (`OuroStub`) on Free Personal Accounts**: Eliminated the "On My iPhone › Ouro" missing-folder hurdle by embedding the guest app directly inside `OuroStub` with its own persistent sandbox vault on accounts without App Groups—launch immediately after pinning while keeping data across 7-day renewals.
+- **Container Crash Guards, Diagnostics & First-Launch Clarity**: Intercepts unpermitted background task registrations that previously triggered `SIGABRT`, preserves host identity for Apple system XPC handshakes, captures readable `NSException` crash breadcrumbs, adds a 1-tap "Retry with Host Bundle ID" action on breaker alerts, and shows a one-time cold-switch explanation on first container launch.
+- **Auto-Resign on Signed IPA Export After Cache Cleanup**: Exporting a signed IPA after post-install cache cleanup now transparently re-signs from the preserved original package without failing or resetting installed status.
+- **Discover Category Filter Fixes & Full 4-Tab Bar Reordering**: Switching sources automatically resets stale categories, keeps the filter bar visible with a 1-tap "Show All Categories" recovery action, and filters beta-only ghost categories. Bottom tab bar customization now lets you reorder all 4 tabs including Discover.
+- **Cloud Certificate Revocation, Direct Pairing Export & Clean Bundle ID**: Added visible 1-tap "Revoke" buttons for every cloud development certificate, direct "Export Device Pairing File" actions in Certificates and Settings, and Team-ID-stripped copyable `Bundle ID` display in certificate details.
+- **Home Interaction & Compact Certificate Header Polish**: Unified installed pills to clean "Installed" (still taps to reinstall), updated context menus to "Reinstall to Home Screen", replaced blocking completion alerts with a lightweight auto-dismissing bottom Toast, and compacted the certificate timepiece header so diagnostics fit cleanly above the fold.
+
 ## v0.3.4 (Build 9) - 2026-12-21
 
 ### 中文说明
