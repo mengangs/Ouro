@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.4.1 (Build 12) - 2026-12-23
+
+### 中文说明
+- **根治多款第三方应用容器内启动闪退（`WCLab` / `HotCards` / `WQ Files` 等）**：修复容器运行时临时目录拦截的内存生命周期缺陷，彻底消除调用临时目录接口引发的启动 3 秒内闪退，实测 `WCLab`、`HotCards`、`WQ Files` 等均可在容器内稳定全屏运行；同步修复应用内直开子进程中断时可能连带主程序退出的并发问题，并增强崩溃偏移诊断记录。
+- **应用内直开组件保留、诊断与自更新全链路修复**：
+  - 修复包体检与修改导出遗漏 `Extensions/` 扩展目录的问题；个人账号模式下载更新 Ouro 时现自动配置为原地覆盖并保留应用内直开组件（0 额外 App ID 消耗）。
+  - 若当前 Ouro 由外部签名工具安装导致直开组件未注册或被精简，首次点击容器应用时会弹出清晰引导，支持一键原地重签修复或通过内置更新覆盖修复。
+  - 修复证书模式下使用单应用分发证书自更新 Ouro 卡在 71% 失败的问题（按通配符证书与单应用证书自动分流内置扩展），并补齐原地覆盖自身 88%+ 系统接管防误报。
+- **Apple 账号登录 `-29004` 精准诊断与一键重置**：将 Apple 服务状态码 `-29004` 从「去系统设置验证」纠偏为「验证环境未同步」，不再触发冷却锁号，并在登录弹窗直接提供一键「重置本机验证身份」按钮。
+- **证书天数统一、准备状态修复与全站震动气泡提示**：
+  - 统一首页状态条与证书页圆环表盘的证书剩余天数计算口径，彻底消除两处相差 1 天的不一致。
+  - 修复清空已签名应用列表后首页重新弹出「完成证书直签准备 2/3」的显示异常。
+  - 将证书详情、安装包体检、局域网传输、软件源批量复制及本机加密直装自检通过等轻提示统一升级为底部自动消隐震动气泡，告别反复点击「知道了」。
+
+### English
+- **Fixed Container Startup Crashes Across Third-Party Apps (`WCLab`, `HotCards`, `WQ Files`, etc.)**: Resolved a container runtime memory-lifetime defect in temporary-directory interception that caused immediate `SIGSEGV` crashes within 3 seconds of launch; verified `WCLab`, `HotCards`, and `WQ Files` all launch cleanly in-app. Also fixed a Swift 6 XPC callback isolation crash when a child runner exits unexpectedly and enhanced crash-offset diagnostics.
+- **In-App Runner Preservation, Repair Guidance & Self-Update Fixes**:
+  - Updated IPA inspection and export pipelines to scan and preserve `Extensions/` app extensions alongside `PlugIns/`. Personal-account self-updates now automatically configure in-place overwrite while retaining the in-app runner (0 extra App IDs).
+  - When an external sideloader strips or fails to register the in-app runner extension, tapping a container app now shows a one-time alert explaining why and offering 1-tap in-place re-sign or built-in update repair.
+  - Fixed Certificate-mode self-updates failing at ~71% on single-App-ID distribution certificates by automatically stripping incompatible embedded extensions on non-wildcard certificates (while retaining them on wildcard certificates), plus 88%+ self-overwrite handoff protection.
+- **Accurate Apple Sign-In `-29004` Diagnostics & One-Tap Identity Reset**: Reclassified Apple status `-29004` as a verification environment mismatch (instead of prompting iOS Settings account verification), exempted it from anti-lockout cooldowns, and added a 1-tap "Reset Local Verification Identity" action directly on the sign-in alert.
+- **Unified Certificate Days, Readiness Persistence & Haptic Toasts**:
+  - Unified remaining-day rounding between the Home status strip and the Certificate timepiece dial so both always show the exact same day count.
+  - Fixed the "Complete Certificate Setup (2/3)" card reappearing after clearing the signed apps list.
+  - Replaced modal "OK" copy and lightweight success alerts across Certificate Details, IPA Inspection, LAN Transfer, Source Export, and Local Direct-Install Self-Test with non-blocking, auto-dismissing haptic toasts.
+
 ## v0.4.0 (Build 11) - 2026-12-23
 
 ### 中文说明

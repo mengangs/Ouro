@@ -37,11 +37,11 @@
 
 ---
 
-## What's New in v0.4.0
+## What's New in v0.4.1
 
-- **In-App Direct Container Launch (No Home Screen Exit)**: Tap any container app on iOS 26 / 27 to run it directly full-screen inside Ouro—no more exiting to the Home Screen and reopening Ouro. A draggable floating pill lets you switch to Exclusive Mode or exit cleanly back to Ouro, paired with `CloudKit` null-stub crash guards and window/resource compatibility fixes.
-- **Zero-Re-Login Personal Takeover & Shared Home Screen Pin Data**: Installing Personal-Signed Ouro hands off your Apple ID session, signing certificate, and wireless pairing over an ephemeral encrypted channel so you never have to sign in again; Home Screen pins now offer a "Share Data with Ouro" toggle (ON by default, or switch OFF for a zero-prompt isolated sandbox).
-- **Phone-Number Apple IDs, Pause-on-Import & Polish**: Sign in with China mobile numbers (auto `+86`) or international `+code` Apple IDs; "Check for Updates" now shows a non-blocking inline green badge and bottom Toast; Shortcuts auto-renewal uses native "Open URL" (`ouro://renew?auto=1`); added a "Pause on Configure Sheet When Importing IPAs" toggle and updated loopback proxy version notes. See [Changelog](CHANGELOG.md).
+- **Fixed Container Startup Crashes (`WCLab`, `HotCards`, `WQ Files`, etc.)**: Resolved a container runtime temporary-directory memory-lifetime bug that caused immediate `SIGSEGV` crashes within 3 seconds of launch, and fixed an XPC callback isolation crash when a child runner exits unexpectedly.
+- **In-App Runner Preservation & Self-Update Fixes**: Personal-account self-updates now automatically retain the in-app runner extension (0 extra App IDs) with guided 1-tap repair if an external sideloader stripped or didn't register it; fixed Certificate-mode self-updates failing at ~71% on single-App-ID distribution certificates.
+- **Apple Sign-In `-29004` Reset, Unified Certificate Days & Haptic Toasts**: Reclassified `-29004` as a verification environment mismatch with a 1-tap Reset Identity button; unified remaining-day counts across Home and Certificates, fixed the readiness card reappearing after clearing apps, and upgraded copy/self-test confirmations to non-blocking auto-dismissing haptic toasts. See [Changelog](CHANGELOG.md).
 
 ## Features
 
@@ -207,7 +207,7 @@ Create a snapshot from the app menu before installing the update. Ouro archives 
 <details>
 <summary><b>How do container apps run directly inside Ouro? Do I need to sign in again after Personal-Signed takeover?</b></summary>
 
-- **In-App Direct Launch (iOS 26 / 27)**: Starting in `v0.4.0`, tapping any container app runs it full-screen inside Ouro without exiting to the Home Screen. A draggable floating pill lets you switch to Exclusive Mode or tap Exit to return straight to Ouro.
+- **In-App Direct Launch (iOS 26 / 27)**: Starting in `v0.4.0`, tapping any container app runs it full-screen inside Ouro without exiting to the Home Screen. A draggable floating pill lets you switch to Exclusive Mode or tap Exit to return straight to Ouro. If an external sideloader stripped or did not register the in-app runner extension, Ouro detects this on launch and offers 1-tap in-place re-sign or built-in update repair.
 - **Zero-Re-Login Personal Takeover**: Stock iOS requires the Ouro host and container apps to share the same personal development certificate. If Ouro was originally installed via a desktop sideloader or distribution certificate, tapping **"Install Personal-Signed Ouro"** hands off your Apple ID session, personal certificate, and wireless pairing over an ephemeral encrypted channel—open the new host and keep going with zero re-login.
 - **Shared Data on Home Screen Pins**: Pinned Home Screen apps default to **"Share Data with Ouro"** (free accounts pick `OuroVault` once on first launch to share 100% of app data with Ouro's in-app runner), or toggle it OFF for a zero-prompt isolated sandbox.
 </details>
@@ -215,7 +215,7 @@ Create a snapshot from the app menu before installing the update. Ouro archives 
 <details>
 <summary><b>Does in-app self-update overwrite Ouro or install a duplicate? How do I change the default install mode?</b></summary>
 
-In Certificate mode, Ouro's in-app self-update defaults to **Overwrite Ouro** (preserving your running bundle identifier along with all certificates, apps, and workspaces), with an explicit **Install Side-by-Side** option on the update card. For all other imported IPAs, configure **Settings › Signing & Import Preferences › Default Install Mode** (Overwrite vs. Side-by-Side).
+In both Certificate and Personal Apple ID modes, Ouro's in-app self-update defaults to **Overwrite Ouro** (preserving your running bundle identifier along with all certificates, apps, and workspaces; single-App-ID distribution certificates automatically strip incompatible extensions to prevent 71% install failures, while personal accounts keep the in-app runner with 0 extra App IDs). Certificate mode also offers an explicit **Install Side-by-Side** option on the update card. For all other imported IPAs, configure **Settings › Signing & Import Preferences › Default Install Mode** (Overwrite vs. Side-by-Side).
 </details>
 
 <details>
