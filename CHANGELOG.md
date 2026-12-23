@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.4.0 (Build 11) - 2026-12-23
+
+### 中文说明
+- **应用内直接运行容器应用（免跳回主屏幕）**：在 iOS 26 / 27 上轻点容器内应用即可全屏直接运行，彻底告别弹回桌面再重新点开 Ouro 变身的繁琐流程；顶部悬浮极简控制胶囊支持自由拖动、一键切换全屏独占模式或退出返回 Ouro 主界面，并支持连续切换多款容器应用。同步加固容器兼容性（新增 CloudKit 空桩防闪退、孤立窗口自动兜底、Scene 配置自动补全与资源目录查找修复）。
+- **个人自签版一键免重登无缝接管**：从分发证书版或电脑端安装版点击「一键安装个人自签版 Ouro」后，自动通过一次性加密通道无缝交接当前 Apple 账号会话、设备身份、个人签名证书、无线信任配对与主屏幕绑定账本，打开新版即自动跳过引导且无需重新登录；若原版本已导入容器应用，也会清晰展示数据迁移提示。
+- **固定到主屏幕与 Ouro 共享数据开关**：固定应用到主屏幕时新增「与 Ouro 共享同一份数据」选项（默认开启）。免费个人账号仅需在首次打开时选择一次 `OuroVault` 目录，即可与 Ouro 容器内保持 100% 同一份应用数据；若偏好零弹窗独立数据，关闭该开关即可自动使用独立沙盒。
+- **支持手机号 Apple 账号登录与精细报错诊断**：登录页现完整支持国内 11 位手机号（自动补全 `+86`）与 `+国家码` 格式的 Apple 账号；细化 Apple 服务常见错误码说明并在未归类响应中附带状态码，排查更直观。
+- **检查更新、快捷指令续签与导入配置停留优化**：
+  - 「设置 › 检查 Ouro 更新」已是最新时改为行内绿色「已是最新」与底部自动消隐轻量提示，不再弹出阻断式弹窗；应用内自更新卡片升级为全高界面并补充原地覆盖保留数据提醒。
+  - 自动续签引导升级为系统原生「打开 URL」动作（支持 `ouro://renew?auto=1` 及个人自签专属链接），支持一键复制并直达「快捷指令」App。
+  - 新增「导入 IPA 时停留在配置页」开关（默认开启，可在「设置 › 签名与导入偏好」或导入页内随时切换），外部「共享到 Ouro」与软件源下载后均可先核对名称、标识与插件再手动触发签名安装。
+- **在线直装节点清理、吊销检测穿透与回环指南更新**：清理退役在线直装节点，为证书实时吊销检测补充物理网卡直连穿透以应对代理拦截；同步更新内置本地回环指南，明确标注 Shadowrocket 仅 `2.2.93`（App Store）或 TestFlight `2.2.94(3535)` 支持本地回环、Surge 新版（`6.2.0+`）已移除回环，并补充蜂窝网络干扰排查提示。
+
+### English
+- **In-App Direct Container Launch (No Home Screen Exit)**: Tap any container app on iOS 26 / 27 to launch it directly full-screen inside Ouro—no more exiting to the Home Screen and reopening Ouro to morph. A draggable floating pill lets you switch to Exclusive Mode or exit cleanly back to Ouro for consecutive app launches. Container compatibility is further hardened with `CloudKit` null-stub crash guards, orphan `UIWindow` rescue, automatic `UISceneConfiguration` completion, and asset/nib resource lookup hooks.
+- **Zero-Re-Login One-Tap Personal Host Takeover**: Installing Personal-Signed Ouro from a distribution-signed or desktop-installed host now hands off your active Apple ID session, device identity, personal signing certificate, wireless pairing record, and Home Screen pin ledger over an ephemeral encrypted channel—open the new host directly to your workspace with zero re-login, plus a clear migration notice if your previous host had imported container apps.
+- **Shared Vault Data Toggle for Pinned Home Screen Apps**: Pinning an app to the Home Screen now includes a "Share Data with Ouro" toggle (ON by default). Free accounts pick `OuroVault` once on first launch to share 100% of app data with Ouro's in-app runner, or toggle it OFF for a zero-prompt isolated sandbox.
+- **Phone-Number Apple ID Sign-In & Refined Auth Diagnostics**: Sign in with 11-digit China mobile numbers (auto-normalized to `+86`) or international `+code` Apple IDs, backed by expanded Apple GSA error-code mappings and visible status codes on fallback errors.
+- **Non-Blocking Update Checks, Native URL Shortcuts & Pause-on-Import**:
+  - "Check for Ouro Updates" now shows a clean inline green "Up to Date" badge and auto-dismissing bottom Toast instead of a blocking alert; the self-update sheet is now full-height with a clear overwrite data-preservation note.
+  - Auto-renewal Shortcuts setup now uses iOS's built-in "Open URL" action (`ouro://renew?auto=1` or your personal-host scheme) with 1-tap copy and direct launch into Shortcuts.
+  - Added a "Pause on Configure Sheet When Importing IPAs" toggle (ON by default, available in Signing Preferences and inline on the import sheet) honored by external Share and software source downloads.
+- **OTA Node Cleanup, Physical-Interface OCSP & Updated Loopback Guide**: Retired unreachable legacy OTA nodes and added physical-interface direct bypass for Apple OCSP revocation checks; updated the built-in Loopback VPN guide to reflect Shadowrocket (`2.2.93` or TestFlight `2.2.94(3535)` only), Surge (`6.2.0+` removed local loopback), and a cellular-data toggle troubleshooting tip.
+
 ## v0.3.5 (Build 10) - 2026-12-22
 
 ### 中文说明
