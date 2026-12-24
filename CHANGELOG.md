@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.4.3 (Build 14) - 2026-12-24
+
+### 中文说明
+- **应用内直开后台回收无感自动重连**：
+  - 修复在应用内运行容器应用后切到后台一段时间再返回 Ouro 时，系统正常回收扩展子进程却误报「应用中断」弹窗的问题；现在切回前台会自动静默恢复并拉起客体应用，同时在进入后台前自动同步落盘隔离配置。
+  - 若前台运行中确实发生异常中断，弹窗新增「重新打开」一键重试入口。
+- **主屏幕常驻「免目录授权即装即开」**：
+  - 针对免费个人账号（系统「文件」App 不显示 `我的 iPhone › Ouro` 目录的场景），固定到主屏幕现默认直接内嵌客体应用并提示「免目录授权即装即开」，彻底消除首次点击桌面图标卡在授权选择目录的问题；旧书签失效时自动回退至内嵌副本。
+- **容器运行时登录转圈与退出异常加固**：
+  - 加固容器内 `CloudKit` 兼容层，所有异步操作与回调均立即以未登录状态规范完结，彻底消除依赖 CloudKit 的应用（如部分第三方客户端登录页）永久转圈或退出时触发异常信号的问题；同步为 `WKWebsiteDataStore` 补充主线程保护，并增强虚拟钥匙串对现代数据保护查询键、默认访问组与忽略大小写查询的兼容。
+- **App ID 剩余额度权威对账与多扩展前置预检**：
+  - 直接对齐苹果服务端返回的每周真实可用额度，并在「App ID 明细」页清晰说明处于 7 天滚动冷却期内的已消耗名额，避免出现页面显示有余量却安装被拒的困惑。
+  - 独立签名安装含多个扩展的应用前，先一次性校验「主应用 + 扩展」所需总数，余额不足时直接拦截并提示改选「仅保留主应用」，绝不先消耗主应用名额再半途失败；同时个人账号默认不再附加随机后缀占用多余额度。
+- **免电脑安装（OuroBoot v0.2.19）同步适配直开扩展**：
+  - 同步升级 `OuroBoot` 至 `v0.2.19` 与机内签名引擎，完整支持重写与签名 `Extensions/OuroRunner.appex` 应用内直开扩展（若系统拒绝则自动回退精简版重试），彻底修复 `a-Shell mini` 安装时偶发的 `IXErrorDomain Code=8` 报错。
+
+### English
+- **Seamless Auto-Reconnect After Background Reclamation in In-App Runner**:
+  - Fixed a false "App Interrupted" alert when returning to Ouro after iOS reclaims the backgrounded in-app runner extension process—Ouro now silently restores the guest app on foreground resume and flushes isolated preferences before entering background.
+  - Genuine foreground crashes now also include a 1-tap "Reopen" button directly on the alert.
+- **Zero-Folder-Picker Home Screen Pins on Free Personal Accounts**:
+  - When system Files visibility is disabled for external Share import compatibility, pinning an app to the Home Screen now embeds the guest directly and displays a clean "Launch Without Folder Authorization" indicator instead of prompting for a hidden `On My iPhone › Ouro` folder; stale folder bookmarks automatically fall back to the embedded bundle.
+- **Container Login Spinner & Virtual Keychain Hardening**:
+  - Upgraded the container `CloudKit` compatibility stub to asynchronously complete all operations and callbacks with `CKErrorNotAuthenticated` instead of dropping them, preventing indefinite login spinners and exit-time continuation traps; added a main-thread guard for `WKWebsiteDataStore.dataStoreForIdentifier:` and broadened virtual Keychain matching for data-protection query keys, default access groups, and case-insensitive lookups.
+- **Authoritative Weekly App ID Quota & Multi-Extension Preflight**:
+  - Reconciles Apple's authoritative server-side `availableQuantity` and displays 7-day rolling cooldown consumption in **App ID Details** so remaining quota always matches Apple's enforcement.
+  - Standalone installs now preflight the combined count of main app + extensions before registering any new App ID (zero wasted quota on shortfall, with clear guidance to switch to Main App Only), and personal accounts no longer append random suffixes that burn extra IDs.
+- **OuroBoot v0.2.19 & Signer Support for ExtensionKit Runners**:
+  - Updated `OuroBoot` (`v0.2.19`) and the on-device signer to rewrite and sign `Extensions/OuroRunner.appex` and `.appextensionpoint` definitions (with automatic strip fallback if rejected), resolving `IXErrorDomain Code=8` during no-PC `a-Shell mini` installs.
+
 ## v0.4.2 (Build 13) - 2026-12-24
 
 ### 中文说明
