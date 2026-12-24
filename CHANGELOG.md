@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.4.2 (Build 13) - 2026-12-24
+
+### 中文说明
+- **新增免回环直连通道（导入经典配对凭据后免开 VPN 安装与续签）**：
+  - 全新支持免回环直连传输，导入一次本机经典配对凭据后，无需开启 LocalDevVPN 或配置代理回环即可在 Wi-Fi 下直接完成个人账号安装与 7 天免电脑续签，同时完整保留原有回环通道并支持自动回退。
+  - 在「设置 › 通道与签名偏好」与「无线信任」页新增「优先使用免回环直连」显式开关，将「本机无线配对」与「免回环经典配对」拆分为独立可管理分区（支持单独更换或移除），并实时展示双通道连通状态；同步加固本机离线 HTTPS 直装通道并优化独立安装失败诊断日志。
+- **系统级容器运行时全面加固（彻底修复 VVebo 等多场景 / 早期 SDK 应用崩溃与白屏）**：
+  - 针对第三方多场景 UIKit 应用（如 `VVebo`）及早期 iOS 13–18 SDK 应用进行通用级运行时加固：补齐应用内直开模式下的 `UIApplication.shared.delegate` 代理转发、过滤扩展加载占位窗防止弹窗误挂、全路径窗口自动挂载前台活跃场景、修复 iOS 26/27 宿主下启动早期触发 `UIScreen` 外观变更引发的崩溃、对冷启动窗口可见前过早触发的模态弹窗自动延后安全呈现以根治白屏，并补全扩展模式标准应用生命周期通知。
+  - 实测 `VVebo`（应用内直开 + 独占模式）、`HotCards`、`WCLab`、`WQ Files` 全部稳定运行、0 崩溃。
+- **文件工作台与整机备份体验升级**：
+  - 文件工作台新增「应用库」与「全部文件」视图并支持智能落地，快速浏览与管理已导入应用目录；修复免费账号固定到主屏幕时的偶发死锁问题。
+  - 「备份与还原」页现直接列出本机已有 `.ourobackup` 完整备份归档，支持点击一键还原，无需反复到系统「文件」中手动翻找。
+
+### English
+- **Zero-VPN Direct Install & Renewal Channel (No Loopback VPN Required)**:
+  - Added full zero-VPN direct transport: import a classic device pairing record once to install and auto-renew personal-account apps directly over Wi-Fi without turning on LocalDevVPN or configuring proxy loopback, with automatic fallback to the classic loopback tunnel whenever needed.
+  - Added an explicit "Prefer Zero-VPN Direct Connection" toggle in **Settings › Install Channel & Signing** and **Wireless Trust**, split **On-Device Wireless Pairing** and **Zero-VPN Classic Pairing** into independently manageable sections (replace or remove each separately), and added live dual-channel status pills. Also hardened local offline HTTPS direct-install transport and redacted standalone-install error diagnostics.
+- **Systemic Container Runtime Hardening (Fixes Multi-Scene & Legacy SDK Crashes / White Screens such as VVebo)**:
+  - Hardened Ouro's container runtime across whole classes of UIKit/SwiftUI guest apps: added `UIApplication.shared.delegate` forwarding inside the in-app runner, isolated hidden runner loading windows from `UIApplication.windows` / `keyWindow` / `UIWindowScene.windows`, attached foreground `UIWindowScene` across all window display paths, guarded pre-scene `UIScreen.traitCollectionDidChange:` races on iOS 26/27 hosts, deferred premature cold-start `presentViewController:` calls made before `makeKeyAndVisible()` to eliminate white screens, and posted standard application/scene lifecycle notifications after in-app guest bootstrap.
+  - Verified on iOS 27 across `VVebo` (both In-App Runner and Exclusive Mode), `HotCards`, `WCLab`, and `WQ Files` with zero crashes.
+- **File Workbench & Backup Restore Enhancements**:
+  - Added **App Library** and **All Files** views with smart default landing in the File Workbench, and fixed a rare deadlock when pinning apps to the Home Screen.
+  - **Backup & Restore** now directly lists local `.ourobackup` archives stored on device for 1-tap restore without digging through the Files app.
+
 ## v0.4.1 (Build 12) - 2026-12-23
 
 ### 中文说明

@@ -37,22 +37,22 @@
 
 ---
 
-## What's New in v0.4.1
+## What's New in v0.4.2
 
-- **Fixed Container Startup Crashes (`WCLab`, `HotCards`, `WQ Files`, etc.)**: Resolved a container runtime temporary-directory memory-lifetime bug that caused immediate `SIGSEGV` crashes within 3 seconds of launch, and fixed an XPC callback isolation crash when a child runner exits unexpectedly.
-- **In-App Runner Preservation & Self-Update Fixes**: Personal-account self-updates now automatically retain the in-app runner extension (0 extra App IDs) with guided 1-tap repair if an external sideloader stripped or didn't register it; fixed Certificate-mode self-updates failing at ~71% on single-App-ID distribution certificates.
-- **Apple Sign-In `-29004` Reset, Unified Certificate Days & Haptic Toasts**: Reclassified `-29004` as a verification environment mismatch with a 1-tap Reset Identity button; unified remaining-day counts across Home and Certificates, fixed the readiness card reappearing after clearing apps, and upgraded copy/self-test confirmations to non-blocking auto-dismissing haptic toasts. See [Changelog](CHANGELOG.md).
+- **Zero-VPN Direct Channel (Install & Renew Without VPN)**: Import a classic device pairing record once to install and auto-renew personal-account apps over Wi-Fi without turning on LocalDevVPN or configuring proxy loopback; adds an explicit "Prefer Zero-VPN Direct Connection" toggle, separate On-Device Wireless / Zero-VPN Classic pairing management, and hardened local offline HTTPS direct-install transport.
+- **Systemic Container Runtime Hardening (Fixes VVebo & Multi-Scene / Legacy SDK Crashes & White Screens)**: Added in-app runner `UIApplication.delegate` forwarding, hidden loading window isolation, full-path foreground `UIWindowScene` attachment, pre-scene `UIScreen` trait-change guards, cold-start `presentViewController:` deferral against white screens, and full lifecycle notification dispatch—verified crash-free across `VVebo` (In-App + Exclusive), `HotCards`, `WCLab`, and `WQ Files`.
+- **File Workbench App Library / All Files & Local Backup List**: Added smart-landing **App Library** and **All Files** views in the File Workbench, fixed a Home Screen pinning deadlock, and listed local `.ourobackup` archives directly inside **Backup & Restore** for 1-tap restore. See [Changelog](CHANGELOG.md).
 
 ## Features
 
 | Feature | Details |
 | --- | --- |
-| **Dual-Mode & 3-Track Direct Install** | Manage free 7-day personal Apple ID renewal (supports email & phone-number Apple IDs, plus zero-relogin personal-host takeover) and unlimited certificate signing side by side with zero-loss mode switching. Certificate mode supports Local Wireless, High-Speed Online OTA, and Offline Local Install with automatic failover. |
+| **Dual-Mode & Zero-VPN / Multi-Track Install** | Manage free 7-day personal Apple ID renewal (supports email & phone-number Apple IDs, zero-relogin personal-host takeover, and **Zero-VPN Direct Connection** alongside local loopback with automatic failover) and unlimited certificate signing side by side with zero-loss mode switching. Certificate mode supports Local Wireless, High-Speed Online OTA, and Offline Local Install with automatic failover. |
 | **Persistent Workspaces & Full Customization** | Preserves untouched base IPAs, pauses on the configure sheet by default when importing (toggleable), and supports lossless base IPA upgrades, notes, pins, manual sorting, and batch actions. Customize display name, icon, bundle ID, version/build, URL schemes, white/dark icon repair, Game Mode, minimum iOS, custom `Info.plist` keys, Watch removal, per-extension toggles, compression, filename templates, and unsigned `IPA`/`TIPA` export. |
 | **Multi-Target Tweaks & Crash-Safe Loader** | Supports `.dylib`/`.deb`/`.framework`/`.zip` tweaks, automatic `.deb` app matching, one-tap dylib extraction, jailbreak path remapping, and visual Mach-O dependency editing. Inject into main binaries, frameworks, extensions, or Ouro's clean-room runtime loader (3-second crash-loop auto safe mode + three-finger control panel). |
 | **Certificate Capability Matrix & Access Codes** | Import `.zip` bundles, individual files, or folders, and export standard `.zip` bundles with update-safe hardware-protected key persistence. Inspect 30+ capabilities, clean copyable `Bundle ID`, real-time revocation (with physical-interface direct bypass), device authorization, and IPA mismatches, plus 1-tap cloud certificate revocation, pairing file export, encrypted access codes, and batch re-signing. |
-| **In-App Container Runner & Home Screen Pins** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container and launch them directly full-screen inside Ouro on iOS 26 / 27 (draggable floating pill, `CloudKit`/background-task crash guards, and 1-tap host-identity retry). Pin everyday apps to the Home Screen with shared-vault data sync or zero-prompt isolated sandboxes, swap them without burning extra weekly App IDs, and back up with instant snapshots and rollback. |
-| **Built-In File Workbench, Editors & Transfer** | Manage downloads, inbox, workspaces, outputs, tweaks, and clone data with streaming hashes, password-protected ZIPs, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, an image/asset browser, Wi-Fi HTTP/WebDAV servers, and a remote Alist/NAS WebDAV client. |
+| **In-App Container Runner & Home Screen Pins** | Keep unlimited apps and isolated multi-instance clones inside Ouro's container and launch them directly full-screen inside Ouro on iOS 26 / 27 (draggable floating pill, systemic multi-scene UIKit / window-scene / cold-start modal / `CloudKit` / background-task crash guards, and 1-tap host-identity retry). Pin everyday apps to the Home Screen with shared-vault data sync or zero-prompt isolated sandboxes, swap them without burning extra weekly App IDs, and back up with instant snapshots and rollback. |
+| **Built-In File Workbench, Editors & Transfer** | Manage App Library, downloads, inbox, workspaces, outputs, tweaks, clone data, and All Files with streaming hashes, password-protected ZIPs, per-item storage cleanup, visual binary/XML Plist editing, 4 KiB streaming hex editing, an image/asset browser, Wi-Fi HTTP/WebDAV servers, and a remote Alist/NAS WebDAV client. |
 | **Discover Sources & Offline Translation** | Native iOS Search tab ("Discover") for cross-source search, GitHub Releases subscriptions, batch & encoded source intake, readable short-path URL formatting, toggleable Source News visibility, per-source toggles, automatic Home pull-to-refresh update detection with 1-tap overwrite updates, a unified download center, and on-device offline translation for foreign descriptions and release notes. |
 | **Full Backup, Background Queue & Privacy** | Export/restore modular encrypted `.ourobackup` archives, offload signing/packaging to a non-blocking background queue synced to Dynamic Island, and protect access with Face ID / Passcode App Lock and open deep links. Everything runs locally on your iPhone. |
 
@@ -93,10 +93,11 @@ shasum -a 256 OuroApp.ipa
 
 ## Loopback Setup
 
-Personal-account on-device installation and renewal route local traffic to `10.7.0.1`. Choose whichever option matches how you use your iPhone:
+Personal-account on-device installation and 7-day renewal support both **Zero-VPN Direct Connection** and **Local Loopback (`10.7.0.1`)**:
 
-- **Option A (No daily proxy app)**: Install the free [LocalDevVPN](https://apps.apple.com/app/localdevvpn/id6755608044) from the App Store. It stays strictly local on device and forwards nothing to external servers.
-- **Option B (Keep your daily proxy running)**: Because iOS only permits one active VPN tunnel at a time, enable `10.7.0.1` loopback in your existing proxy app once and reconnect so you never have to switch VPNs:
+- **Zero-VPN Direct Connection (Recommended, No VPN Required)**: Import a classic device pairing record once under **Settings › Install Channel & Signing › Wireless Trust** and enable **Prefer Zero-VPN Direct Connection** to install and renew directly over Wi-Fi without running any VPN (automatically falls back to the loopback channel below whenever needed).
+- **Option A (Loopback · No daily proxy app)**: Install the free [LocalDevVPN](https://apps.apple.com/app/localdevvpn/id6755608044) from the App Store. It stays strictly local on device and forwards nothing to external servers.
+- **Option B (Loopback · Keep your daily proxy running)**: Because iOS only permits one active VPN tunnel at a time, enable `10.7.0.1` loopback in your existing proxy app once and reconnect so you never have to switch VPNs:
 
 | Proxy App | Minimum Version | Setup Path |
 | --- | --- | --- |
@@ -198,7 +199,8 @@ Create a snapshot from the app menu before installing the update. Ouro archives 
 <details>
 <summary><b>On-device renewal cannot reach the local channel or pauses around 90%–95%. What should I do?</b></summary>
 
-- Confirm LocalDevVPN is connected, or that your supported daily proxy (Shadowrocket `2.2.93` / TF `2.2.94(3535)`, Egern, Karing, Quantumult X, Stash / Clash Mi, sing-box) has `10.7.0.1` loopback enabled as shown in [Loopback Setup](#loopback-setup).
+- **Zero-VPN option (Recommended)**: Import a classic pairing record under **Wireless Trust** and enable **Prefer Zero-VPN Direct Connection** to install and renew over Wi-Fi without turning on LocalDevVPN or proxy loopback.
+- If using the local loopback channel, confirm LocalDevVPN is connected, or that your supported daily proxy (Shadowrocket `2.2.93` / TF `2.2.94(3535)`, Egern, Karing, Quantumult X, Stash / Clash Mi, sing-box) has `10.7.0.1` loopback enabled as shown in [Loopback Setup](#loopback-setup).
 - Prefer **Wi-Fi**; if loopback still fails on Wi-Fi, try **temporarily turning off Cellular Data** in Control Center and retrying (some carrier 5G routes hijack local loopback traffic).
 - When self-renewing Ouro itself, pausing near **90%** is normal while iOS replaces the running foreground app—briefly **return to the Home Screen** so iOS completes the icon refresh while Ouro keeps the tunnel alive in the background.
 - If using a proxy app, check whether `include-all-networks` or IPv6 virtual interface settings are interfering; if pairing expired after a passcode change or restore, re-pair once following the in-app guide.
