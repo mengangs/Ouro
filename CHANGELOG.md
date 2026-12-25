@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.4.4 (Build 15) - 2026-12-25
+
+### 中文说明
+- **新增付费 / 解锁码软件源完整支持**：
+  - 兼容主流付费解锁软件源格式（自动解析 `payURL`、`unlockURL`、`message`、`sourceicon` 及单应用 `lock: "1"` 锁定态），保留完整目录展示而不再静默隐藏。
+  - 在「发现」页与「应用详情」页提供清晰的「需解锁 / 已解锁」徽标、行内「解锁」按钮与原生居中解锁弹窗（支持直接填写解锁码验证或一键前往源站获取解锁码），验证通过后自动记住解锁状态并在后续刷新时持续同步解锁目录。
+- **工作区「全部安装 / 批量安装」全面支持双模式**：
+  - 「已签应用」页现支持在**个人 Apple 账号模式**与**企业/自备证书模式**下使用多选「批量安装」，并在「待安装 / 已卸载保留配置」分组顶部提供一键「全部安装」入口，同时展示实时批量安装进度与完成汇总。
+- **经典免回环配对文件支持独立导出，并修复仅经典配对设备识别问题**：
+  - 「无线信任」「设置 › 签名与通道设置」与「续签」页均支持单独导出经典免回环配对文件（`Ouro-Classic-Pairing.mobiledevicepairing`），便于跨工具复用或备份。
+  - 修复 iOS 26 及以下设备在仅导入经典免回环配对文件时，登录或签名提示「无法读取设备信息」的问题；同步补齐冷启动状态识别、个人签接管迁移与 JIT 通道回退。
+- **繁体中文地区显示与通道「检测」即时反馈修复**：
+  - 补齐宿主与扩展的繁体中文（`zh-Hant`）本地化资源与语言识别，修复台湾/香港等繁体中文设备自动回退英文界面的问题。
+  - 优化「无线信任 › 验证通道连通性」后的「检测」按钮交互：点击立即呈现清晰加载态，完成后触发震动反馈、弹出页内轻量提示并将行内按钮切换为绿色 `✓ 已通过`（或红色 `重试`）状态胶囊。
+- **Apple App ID 报错纠偏与容器内登录运行时加固**：
+  - 区分 Apple 服务返回码 `9401`（该应用标识已被其他开发者全局占用）与 `9120`（本周 10 个 App ID 额度已用完），不再将标识冲突误报为本周额度不足；个人账号下若自定义标识与原 App Store 标识完全相同，自动追加专属后缀避免冲突。
+  - 加固应用内容器扩展（`OuroRunner.appex`）前台运行态兼容性：将客体读取的 `UIApplication.applicationState` 规范修正为活跃状态，在客体及内嵌动态库加载后重断言 `CloudKit` 空桩防护，避免扩展内 `WKWebsiteDataStore` 阻塞，改善部分第三方客户端（如 `VVebo`）在容器内短信验证码登录卡转圈的问题。
+
+### English
+- **Paid & Unlock-Code Software Sources**:
+  - Added full support for unlock-code software sources (`payURL`, `unlockURL`, `message`, `sourceicon`, and per-app `lock: "1"` entries), preserving locked catalogs instead of dropping entries.
+  - Added "Locked / Unlocked" badges, inline "Unlock" buttons, and a native centered unlock alert in **Discover** and **App Details** (with optional 1-tap source unlock link); verified unlock codes are persisted and automatically reused on future refreshes.
+- **Dual-Mode "Install All" & "Batch Install" for Signed Workspaces**:
+  - Upgraded **Signed Apps** multi-select **Batch Install** and added a 1-tap **Install All** header button for pending/archived apps across both **Personal Apple ID** and **Custom Certificate** modes, complete with a live batch progress section.
+- **Independent Classic Pairing Export & Classic-Only Device Detection Fix**:
+  - Added independent export for classic zero-VPN pairing files (`Ouro-Classic-Pairing.mobiledevicepairing`) across **Wireless Trust**, **Settings**, and **Renew**.
+  - Fixed "Could Not Read Device Info" on iOS 26 devices that only imported a classic pairing file, and ensured cold-start status, personal-host takeover handoff, and JIT probing all recognize classic-only records.
+- **Traditional Chinese (`zh-Hant`) Support & Instant Connectivity "Check" Feedback**:
+  - Bundled `zh-Hant.lproj` across the host app and extensions and prioritized `AppleLanguages` so Traditional Chinese devices display Chinese instead of falling back to English.
+  - Added a perceptible spinner, haptic feedback, in-sheet toast, and inline green "Verified" / red "Retry" pill to the **Verify Connectivity** check button in **Wireless Trust**.
+- **Accurate Apple App ID Error Classification & In-App Container Login Hardening**:
+  - Separated Apple Portal `9401` (global App ID collision) from `9120` (weekly 10-App-ID quota limit) so identifier collisions are no longer misreported as quota exhaustion, and automatically append the personal team suffix if a custom identifier matches the original App Store Bundle ID.
+  - Hardened the in-app ExtensionKit runner (`OuroRunner.appex`) by reporting `.active` for `UIApplication.applicationState` in foreground, re-asserting the `CloudKit` compatibility guard after guest/dylib loading, avoiding extension `WKWebsiteDataStore` stalls, and pre-creating `Library/Cookies` to resolve third-party login spinners (such as `VVebo` SMS verification).
+
 ## v0.4.3 (Build 14) - 2026-12-24
 
 ### 中文说明
