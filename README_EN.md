@@ -11,7 +11,7 @@
 **Sign and run apps freely on your iPhone.**<br>
 7-day automatic renewal and isolated app clones with a personal Apple ID, or unlimited installs with your own signing certificate.
 
-[![Latest Release](https://img.shields.io/github/v/release/mengangs/Ouro?label=Release&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/mengangs/Ouro/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Release-v0.4.5-3A6EA5?logo=github&logoColor=white&labelColor=2E3136)](https://github.com/mengangs/Ouro/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/mengangs/Ouro/total?label=Downloads&logo=icloud&logoColor=white&labelColor=2E3136&color=2D8A68)](https://github.com/mengangs/Ouro/releases)
 ![Platform](https://img.shields.io/badge/iOS-18%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 [![Website](https://img.shields.io/badge/Website-ouro.us.ci-3F4859?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMy42IDloMTYuOE0zLjYgMTVoMTYuOE0xMiAzYTE0IDE0IDAgMCAxIDAgMThNMTIgM2ExNCAxNCAwIDAgMCAwIDE4Ii8%2BPC9zdmc%2B&labelColor=2E3136)](https://ouro.us.ci)

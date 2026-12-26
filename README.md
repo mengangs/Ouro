@@ -11,7 +11,7 @@
 **在 iPhone 上自由签名并运行每一款应用。**<br>
 支持个人 Apple 账号 7 天自动续签与独立多开，也可导入签名证书不限数量直装。
 
-[![最新版本](https://img.shields.io/github/v/release/mengangs/Ouro?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/mengangs/Ouro/releases/latest)
+[![最新版本](https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v0.4.5-3A6EA5?logo=github&logoColor=white&labelColor=2E3136)](https://github.com/mengangs/Ouro/releases/latest)
 [![下载量](https://img.shields.io/github/downloads/mengangs/Ouro/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&logo=icloud&logoColor=white&labelColor=2E3136&color=2D8A68)](https://github.com/mengangs/Ouro/releases)
 ![系统要求](https://img.shields.io/badge/iOS-18%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 [![官方站点](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-ouro.us.ci-3F4859?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMy42IDloMTYuOE0zLjYgMTVoMTYuOE0xMiAzYTE0IDE0IDAgMCAxIDAgMThNMTIgM2ExNCAxNCAwIDAgMCAwIDE4Ii8%2BPC9zdmc%2B&labelColor=2E3136)](https://ouro.us.ci)
