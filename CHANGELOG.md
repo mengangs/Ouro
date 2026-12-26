@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.4.5 (Build 16) - 2026-12-26
+
+### 中文说明
+- **新增个人开发证书免吊销复用（兼容 SideStore 一键读取与 `.p12` 导入）**：
+  - 个人 Apple 账号登录遇到云端开发证书名额已满时，不再强制吊销旧证书；新增「从 SideStore 一键复用」与「导入已有个人证书（`.p12`，支持无密码文件）」选项，复用后可与 SideStore 等工具长期共存、互不使已签应用失效。
+  - 「设置 › 签名证书」在尚未激活本机证书时同样常驻共享复用入口，便于多工具或多设备平滑迁移。
+- **修复免回环直连下个人模式「续签」误报回环阻断**：
+  - 仅导入经典配对并连接 Wi-Fi 或个人热点时，个人模式「续签」页通道检测现准确识别为「免回环直连已就绪 / 热点免回环已就绪」，不再被「本地回环 VPN 尚未开启」拦截而无法点击续签；未连 Wi-Fi / 热点时也会明确提示开启热点或回环工具，并注明 JIT 调试仍需搭配本地回环 VPN 与无线配对。
+- **免费个人账号固定到主屏幕自动带入容器数据与登录态**：
+  - 首次将容器应用固定到主屏幕时，Ouro 自动把当前分身的本地数据与登录凭据安全迁移至主屏幕应用（7 天续签与版本刷新默认保留桌面已有新数据不覆盖；刷新同一应用时也可手动开启「用容器最新数据覆盖主屏幕」按需同步）。
+- **根治 QQ 等应用容器内启动报重复加载路径失败，并修复手填应用标识被回退**：
+  - 修复部分应用（如 QQ）改写运行路径后产生重复库搜索路径导致无法打开的问题，已导入旧包再次点击时也会自动无感原地修复，无需重新导入。
+  - 修复工作区与导入页手动修改应用标识（Bundle ID）后被强制追加个人后缀或回退为旧标识的问题：用户手动填写的标识现一律严格生效，修改标识重签后自动迁移备注/置顶并清理旧工作区残留文件。
+- **精简并扁平化「设置」与「安装通道」层级**：
+  - 移除多余的中间汇总页，在「设置」中直接并列呈现「证书库 / 签名证书」「安装通道 / 安装与续签通道」「签名与导入偏好」；将无线配对、免回环直连、离线本机安装信任与自定义在线节点收拢至唯一的「安装通道」页面，消除循环跳转与多处重复入口。
+
+### English
+- **No-Revoke Personal Certificate Reuse (SideStore One-Tap & `.p12` Import)**:
+  - When a personal Apple ID hits its active cloud certificate limit, Ouro now offers **Reuse from SideStore** and **Import Personal Certificate (`.p12`, including passwordless files)** so Ouro and SideStore can coexist without revoking each other's apps.
+  - Cross-tool and multi-device certificate reuse options are also always available in **Settings › Signing Certificates**.
+- **Fixed Zero-VPN Direct Being Blocked on Personal Renew Tab**:
+  - When a classic pairing file is active over Wi-Fi or Personal Hotspot, Personal mode's **Renew** diagnostics now report **Zero-VPN Direct Ready / Hotspot Zero-VPN Ready** instead of blocking renewal with a false local loopback VPN error, while clearly noting that JIT still requires local loopback VPN + wireless pairing.
+- **Home Screen Pins Automatically Carry Over Container Data on Free Accounts**:
+  - Pinning a container app to the Home Screen on a free personal account now migrates that clone's existing app data and sign-in state on initial pin (while 7-day renewals preserve newer Home Screen data by default, with an optional toggle to overwrite Home Screen data when refreshing the same app).
+- **Fixed Duplicate Library Path Launch Failures (e.g. QQ) & Manual Bundle ID Overrides**:
+  - Deduplicated library search paths during patching and added automatic in-place self-healing on launch so previously imported apps like QQ open cleanly without re-importing.
+  - Respected explicitly entered custom Bundle IDs verbatim instead of forcing a personal suffix, cleared stale signed caches on edit, and migrated workspace notes/pins cleanly when changing an app's Bundle ID.
+- **Flattened Settings & Unified Install Channel Navigation**:
+  - Removed the redundant intermediate settings hub so Certificates, Install Channel, and Signing Preferences sit directly under **Settings**, and consolidated wireless pairing, zero-VPN direct, offline direct-install trust, and custom online nodes into one authoritative **Install Channel** screen with zero circular navigation.
+
 ## v0.4.4 (Build 15) - 2026-12-25
 
 ### 中文说明
