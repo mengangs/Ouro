@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.4.6 (Build 17) - 2026-12-29
+
+### 中文说明
+- **彻底修复自备证书导入闪退弹窗与文件夹无法选中的问题**：
+  - 修复导入 `.p12` / `.mobileprovision` / `.zip` 证书包报错时弹窗直接静默关闭且不显示错误原因的问题；现在会在导入页内清晰弹出具体提示，精准区分「需要填写证书口令」与「证书口令不正确」，且口令出错时不再丢弃已选压缩包，填入正确口令即可直接重试。
+  - 将自签环境下无法点击的「文件夹导入」升级为自签完全可用的 **「多选文件导入」**（一次多选 `.p12` + `.mobileprovision` + 密码文件），并在「分别选文件」新增可选「读取口令文件（选填）」；同时升级密码提取引擎，支持无扩展名口令文件（如 `密码`、`口令`、`password`、`pwd`）。
+- **新增通用第三方侧载版 `OuroApp-Universal.ipa` 与同版本一键原地升级完整版**：
+  - 针对 SideStore、iloader、AltStore、Sideloadly 等部分外部工具安装含扩展的完整版偶发报错（如无法注册 `OuroRunner.appex` 或免费额度受限）的场景，本次 Release 同步提供零扩展单 App ID 的 **`OuroApp-Universal.ipa`**。
+  - 安装通用版进入 Ouro 后，只需在应用内直开组件提示中轻点 **「下载完整版原地覆盖启用」**（支持同版本原地覆盖），即可通过 Ouro 自研签名引擎直接补齐全部扩展能力。
+- **个人 Apple 账号与企业 / 自备证书全面双模并存**：
+  - 在「续签 / 证书」页顶部新增 `[ 个人账号 | 企业 / 自备证书 ]` 快速切换栏，无需反复进设置切换。
+  - 首页「我的应用」与「已签应用」列表同时展示个人账号已签应用、桌面常驻应用与企业/自备证书已签应用，不再因切换模式隐藏另一侧应用；各应用的重签、安装与管理操作均自动按其所属签名方式独立执行。
+  - IPA 导入配置页新增 `[ 容器导入 | 证书安装 | Apple ID 安装 ]` 三选一快捷方式，单次导入即可自由指定安装途径。
+- **「发现」页全面升级：专属图标、软件源自动分类与万级目录分页**：
+  - 为「发现」底栏定制与其余三项体量统一的纯净放大镜矢量图标，并重构「发现」页顶栏遥测条、横向来源胶囊筛选、独立「管理订阅源」抽屉与横向卡片化「源动态」。
+  - 为未自带分类字段的大型第三方软件源新增多字段解析 + 智能自动归类（社交、影音娱乐、实用工具、游戏、摄影修图、阅读资讯、效率办公等），并对超大型源（如上万款应用）启用 120 项分页按需加载，彻底消除滑动卡顿与分类缺失。
+- **无线配对序列号标识化 & Apple ID 登录一键换线重试**：
+  - 优化无线配对设备标识，在系统「设置 › Apple 账户 › 设备」中清晰呈现 `OUROPAIRING0` 序列号，替代原先无意义的 `AAAAAAAAAAAA`，便于日常识别与管理。
+  - Apple ID 登录若遇环境校验或握手异常，弹窗直接提供 **「切换线路并重试」** 一键按钮，自动轮换至下一条内置验证线路并重试登录；同步优化「固定到主屏幕」页说明文案，清晰区分独立主屏幕应用与零额度桌面快捷方式。
+
+### English
+- **Fixed Silent Certificate Import Dismissal & Self-Signed Multi-File Import**:
+  - Fixed an issue where importing a `.p12`, `.mobileprovision`, or `.zip` certificate bundle silently dismissed the import sheet and hid error messages when the password was missing or wrong; errors now display cleanly inside the sheet, distinguish missing vs. wrong password, and preserve selected ZIP archives for immediate retry.
+  - Replaced the self-signed-incompatible folder picker with a reliable **Multi-File Import** mode (select `.p12`, `.mobileprovision`, and password file together in one pick), added an optional password file picker in **Select Separately**, and supported extensionless password files (`password`, `pwd`, etc.).
+- **Added Universal Sideload IPA (`OuroApp-Universal.ipa`) & Same-Version In-Place Full Upgrade**:
+  - Releases now include **`OuroApp-Universal.ipa`** (zero app extensions, 1 free App ID) for 100% compatibility with third-party sideloaders such as SideStore, iloader, AltStore, and Sideloadly.
+  - Once inside Ouro, tap **Download Full Version to Overwrite In Place** (supports same-version component upgrade) to restore the full in-app container runner and Dynamic Island extensions using Ouro's own on-device signer.
+- **Full Side-by-Side Coexistence of Personal Apple ID & Custom Certificate Modes**:
+  - Added a quick `[ Personal Account | Enterprise / Custom Cert ]` segmented switcher at the top of the **Renew / Certificates** tab.
+  - Both Home and **Signed Apps** now display Personal-signed apps, pinned apps, and Certificate-signed apps together without hiding the other authority, and per-app actions automatically use each record's own signing authority.
+  - Added a 3-way `[ Container | Certificate | Apple ID ]` selector right on the IPA Import sheet.
+- **Discover Tab Redesign, Auto-Categorization & 20,000-App Catalog Pagination**:
+  - Crafted a bespoke pure-outline magnifying glass vector icon for **Discover**, paired with a streamlined telemetry bar, horizontal source pills, a dedicated **Manage Sources** drawer, and horizontal **Source News** cards.
+  - Added multi-key category parsing + smart fallback categorization for large uncategorized repositories, and 120-item incremental pagination so catalogs with 15,000+ apps stay silky smooth.
+- **Identifiable Wireless Pairing Serial (`OUROPAIRING0`) & 1-Tap Sign-In Route Switch Retry**:
+  - Replaced upstream's hardcoded `AAAAAAAAAAAA` RemotePairing serial with `OUROPAIRING0` so Ouro's wireless pairing entry is easy to recognize in `Settings › Apple Account › Devices`.
+  - Added a 1-tap **Switch Verification Route & Retry** button directly in Apple Sign-In error alerts when encountering environment mismatch or handshake errors, and clarified Home Screen pinning vs. quota-free shortcuts copy.
+
 ## v0.4.5 (Build 16) - 2026-12-26
 
 ### 中文说明
