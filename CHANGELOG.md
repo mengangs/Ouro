@@ -1,5 +1,34 @@
 # Changelog
 
+## v0.4.7 (Build 18) - 2027-01-02
+
+### 中文说明
+- **彻底修复个人 Apple ID 登录（`-29004` / `-20970`）与登录掉帧**：
+  - 对齐 Apple 最新环境校验规则，修复近期个人 Apple ID 登录高频出现 `-29004` 与 `-20970` 报错的问题，并接入官方默认验证节点 `ani.ouro.us.ci`（首次登录遇旧凭据自动无感刷新，不再需要反复手动重置）。
+  - 隔离登录状态重绘范围、为大型软件源目录增加内存缓存，并将未固定应用的批量签名调整为后台静默执行，彻底消除 Apple ID 登录与验证码输入期间的明显掉帧。
+- **修复连续安装误报「未开回环」并强化免回环 / 回环通道可靠性**：
+  - 升级协议级本地回环探测，不再被 Egern / Shadowrocket / Clash 等代理 TUN 虚拟网卡误判；严格按配对格式匹配免回环直连与本地回环通道，避免同时存在两份配对文件时错配端口。
+  - 在 Rust 底层通道补齐安装结束 `StopSession` 优雅关闭与瞬断自动二次探活跨通道兜底，彻底解决连续安装第 1 次成功、第 2 次误报「未开回环」的问题。
+- **新增同账号 SideStore / AltStore 已装应用原位接管与统一续签**：
+  - 通过 SideStore / AltStore / iloader 安装 `OuroApp-Universal.ipa` 并登录同一个人 Apple 账号后，Ouro 现直接复用当前正在运行的 `app.ouro.host.<TeamID>` 标识且按需注册桌面空壳，**不再多消耗免费 App ID 名额**，点击「立即续签」直接续签当前运行中的 Ouro 主程序。
+  - 个人账号导入 `.ipa` 时自动匹配同账号已有的 `<原标识>.<TeamID>`，原位无损覆盖（保留全部数据、**0 新增 App ID**）并自动纳入 7 天统一续签；「已签应用」页同步自动发现同账号其他工具已装应用并提供一键「接管续签」入口；`App ID 明细` 页脚清晰区分「7 天 App ID 额度冷却释放」与「应用实际剩余有效期」。
+- **自备证书体验升级：官方 300 MB 高速直装专线、单环境精简 UI 与扩展自适配**：
+  - 根据本机安装方式自动识别「定制证书」或「个人 Apple 账号」环境，呈现更克制清爽的单环境界面与首屏免滚动「安装通道」；接入自建 300 MB 免配置官方直装专线 `sign.ouro.us.ci`（暖连接池 + 免重复压缩，传输大幅提速）、9 分钟「再次唤起」横幅、官网 `/cert` 一键同步证书（`ouro://import-cert`）、智能签名配方记忆与 12 小时静默 OCSP 巡检。
+  - 修复部分自备/开发者证书更新 Ouro 自身时因内置扩展不匹配报错的问题（单 App ID / 非匹配前缀证书自动剥离扩展，跨团队覆盖前置明确提示）；统一离线本机直装的系统信任校验逻辑，确保自检通过即可直接安装；同步修复设置页顶部设备标识卡片换行、Tab 栏选中态丢失与多余默认夹具等问题。
+
+### English
+- **Fixed Personal Apple ID Sign-In (`-29004` / `-20970`) & Eliminated Login Frame Drops**:
+  - Updated Apple environment verification headers and serial normalization to resolve recent `-29004` and `-20970` sign-in errors, backed by the default `ani.ouro.us.ci` verification node with automatic one-time credential refresh.
+  - Isolated sign-in progress state into its own `@Observable` store, added in-memory caching for large software source catalogs, and deferred bulk background vault re-signing so signing in stays smooth at 120Hz.
+- **Fixed False "Loopback Offline" Errors on Consecutive Installs**:
+  - Replaced bare TCP probes with protocol-verified loopback probing immune to proxy TUN false positives, strictly matched classic vs. wireless pairing records to their respective transports, added graceful Rust `StopSession` teardown, and enabled automatic pre-upload second-chance & cross-transport failover.
+- **SideStore / AltStore Same-Team Host Adoption & App Takeover Co-Renewal**:
+  - When Ouro is sideloaded via SideStore / AltStore / iloader under the same personal Apple Team (`app.ouro.host.<TeamID>`), Ouro now adopts the running Bundle ID directly and provisions desktop stubs lazily on demand—burning zero extra App IDs and genuinely renewing the running Ouro app.
+  - Personal standalone IPA imports automatically match existing `<bundleID>.<TeamID>` App IDs in place (zero extra App IDs, 100% data preserved) and enroll them into Ouro's unified 7-day renewal; **Signed Apps** now detects external same-team apps with a 1-tap **Take Over** button, and **App ID Details** clearly distinguishes Apple's 7-day App ID creation cooldown from actual app validity.
+- **Zero-Setup 300 MB Official Direct-Install Relay, Streamlined Auto-Detected UI & Custom Cert Fixes**:
+  - Automatically detects Certificate vs. Personal signing environment for a calmer, clutter-free UI with 1-screen **Install Channel** settings; connects to the 300 MB zero-setup official relay `sign.ouro.us.ci` (warm connection pool + fast ZIP passthrough), adds a 9-minute cloud OTA **Reopen** banner, 1-tap `ouro://import-cert` sync from `/cert`, smart signing recipe memory, and 12-hour quiet OCSP checks.
+  - Automatically strips incompatible `.appex` extensions when signing with single-App-ID or non-matching prefix custom certificates, adds cross-Team self-overwrite preflight guards to OTA tracks, aligns offline local OTA host resolution with real system trust evaluation, and fixes Settings top-card wrapping, tab selection visuals, and redundant fixture clutter.
+
 ## v0.4.6 (Build 17) - 2026-12-29
 
 ### 中文说明

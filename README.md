@@ -11,7 +11,7 @@
 **在 iPhone 上自由签名并运行每一款应用。**<br>
 支持个人 Apple 账号 7 天自动续签与独立多开，也可导入签名证书不限数量直装。
 
-[![最新版本](https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v0.4.6-3A6EA5?logo=github&logoColor=white&labelColor=2E3136)](https://github.com/mengangs/Ouro/releases/latest)
+[![最新版本](https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v0.4.7-3A6EA5?logo=github&logoColor=white&labelColor=2E3136)](https://github.com/mengangs/Ouro/releases/latest)
 [![下载量](https://img.shields.io/github/downloads/mengangs/Ouro/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&logo=icloud&logoColor=white&labelColor=2E3136&color=2D8A68)](https://github.com/mengangs/Ouro/releases)
 ![系统要求](https://img.shields.io/badge/iOS-18%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 [![官方站点](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-ouro.us.ci-3F4859?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMy42IDloMTYuOE0zLjYgMTVoMTYuOE0xMiAzYTE0IDE0IDAgMCAxIDAgMThNMTIgM2ExNCAxNCAwIDAgMCAwIDE4Ii8%2BPC9zdmc%2B&labelColor=2E3136)](https://ouro.us.ci)
@@ -37,17 +37,17 @@
 
 ---
 
-## v0.4.6 更新
+## v0.4.7 更新
 
-- **证书导入彻底加固 & 通用第三方侧载版（`OuroApp-Universal.ipa`）**：修复证书导入报错时弹窗静默关闭的问题，精准区分「未填口令 / 口令错误」并支持无扩展名口令文件；用自签 100% 可用的「多选文件导入」替代原文件夹选择器；同步提供零扩展、仅占 1 个免费 App ID 的 `OuroApp-Universal.ipa`（全面兼容 SideStore / iloader / AltStore / Sideloadly），装完后在应用内一键同版本原地覆盖即可升级完整版。
-- **个人 Apple 账号与企业 / 自备证书全面双模并存**：「续签 / 证书」页顶部新增双模式快速切换栏，首页与「已签应用」同屏展示两套签名来源的应用且互不隐藏，IPA 导入页提供 `[ 容器导入 | 证书安装 | Apple ID 安装 ]` 三选一直装入口。
-- **「发现」页焕新、自动分类与万级应用分页 & 细节打磨**：定制「发现」专属放大镜图标与全新无框遥测条 / 横向来源筛选 / 卡片化源动态；为无分类大型软件源自动补齐分类并启用 120 项分页加载；无线配对在系统设备列表中清晰显示 `OUROPAIRING0` 序列号；Apple 登录遇握手异常弹窗支持一键切换内置验证线路并重试。详见 [更新日志](CHANGELOG.md)。
+- **彻底修复个人 Apple ID 登录（`-29004` / `-20970`）与登录掉帧**：对齐 Apple 最新环境校验规则并接入默认官方验证节点 `ani.ouro.us.ci`，首次登录遇旧凭据自动无感刷新；隔离登录重绘范围、新增大型软件源内存缓存与后台化重签，彻底消除登录掉帧。
+- **修复连续安装误报未开回环 & 新增同账号 SideStore 应用原位接管续签**：升级协议级回环探测抗代理 TUN 假阳性，补齐 Rust `StopSession` 优雅关闭与瞬断自动跨通道兜底；SideStore 侧载安装后直接复用 `app.ouro.host.<TeamID>` 宿主标识并按需注册桌面空壳，导入 `.ipa` 自动匹配已有 `.TeamID`（0 新增 App ID、保留数据）并支持在「已签应用」一键接管同账号外部应用纳入 7 天统一续签。
+- **自动环境识别、300 MB 官方高速直装专线与自备证书加固**：自动识别「定制证书」或「个人账号」呈现更克制的单环境界面与 1 屏「安装通道」；接入 300 MB 免配置官方直装专线 `sign.ouro.us.ci`（暖连接池 + 免重复压缩）、9 分钟「再次唤起」横幅、官网 `/cert` 一键同步证书与智能签名配方记忆；单 App ID 自备证书自动剥离不兼容扩展，统一离线本机直装系统信任校验。详见 [更新日志](CHANGELOG.md)。
 
 ## 核心功能
 
 | 功能 | 说明 |
 | --- | --- |
-| **双模式并存与免回环/多轨直装** | 免费个人 Apple 账号（支持邮箱与手机号登录、登录异常一键换线重试、**SideStore 一键复用 / `.p12` 免吊销共享个人证书**）7 天免电脑自动续签，支持**免回环直连**（Wi-Fi / 个人热点免开 VPN）与**本地回环通道**（配对设备序列号清晰标识为 `OUROPAIRING0`），支持一键免重登个人自签接管；与企业/自备证书**双模全面并存**（顶部一键切换、双边已签应用同屏展示、导入页三选一指定渠道）；证书模式支持「本地无线直装」「高速在线直装」「离线本机安装」三轨智能优选与自动回退。 |
+| **自动环境识别与极速多轨直装** | 按本机安装签名自动呈现「定制证书」或「个人 Apple 账号」单环境界面（设置页支持随时切换）；免费个人账号支持邮箱与手机号登录、官方默认验证节点 `ani.ouro.us.ci`、**SideStore 一键复用 / `.p12` 免吊销共享个人证书**、**同账号外部已装应用一键原位接管并纳入 7 天统一续签**、**免回环直连**（Wi-Fi / 热点免开 VPN）与协议级防代理 TUN 误判本地回环通道；证书模式内置 300 MB 免配置官方高速直装专线 `sign.ouro.us.ci`、9 分钟再次唤起横幅、离线本机安装与无线通道三轨智能优选与自动回退。 |
 | **持久化工作区与精细改包** | 导入 `.ipa` 后保留原始底包，默认停留在配置页供自由核对与修改（可按需开关自动直装），支持无损换包升级、备注/置顶/手动排序及**双模式「全部安装 / 批量安装」**；内置全量改包定制（名称/图标/标识/版本与 Build 号、移除跳转、黑白深色图标修复、游戏模式、最低系统版本、自定义 `Info.plist` 键值、Watch 移除、单个扩展逐项勾选、压缩率、输出命名模板及仅修包导出 `IPA`/`TIPA`）。 |
 | **多目标插件注入与防闪退中控** | 支持 `.dylib`/`.deb`/`.framework`/`.zip` 插件入库、`.deb` 自动匹配关联应用、一键提取包内第三方动态库、越狱路径自动重映射与可视化依赖编辑；可定向注入主程序、内置框架、应用扩展或托管至运行时插件中控（内置 3 秒启动防闪退安全模式与三指长按控制面板）。 |
 | **证书权限深度体检与存取码** | 支持 `.zip` 证书包、多选文件与分别选文件（含无扩展名口令文件自动读取）一键导入及导出，硬件保护密钥锚点保障跨更新持久化；实时核验吊销状态（含物理网卡穿透直连）、纯净 `Bundle ID` 一键复制与本机设备授权，提供 30+ 项核心权限全量对照与安装包权限差异体检；支持个人签云端证书一键吊销、配对文件直出、离线端到端加密存取码跨设备恢复与换证一键批量重签。 |
@@ -219,6 +219,12 @@ tun:
 <summary><b>应用内自更新会覆盖当前 Ouro 还是安装成第二个？如何自定义默认覆盖/多开？</b></summary>
 
 证书模式与个人账号模式下，Ouro 应用内检查更新均默认采用 **「覆盖当前 Ouro」**（锁定当前运行标识并保留所有证书、应用与工作区数据；单应用商业证书自动精简不兼容扩展以防 71% 验签失败，个人账号自动保留应用内直开组件且不消耗额外 App ID），证书模式也可在更新卡片内手动切换为「独立多开安装」。如需为其他导入应用设置默认行为，可前往「设置 › 签名与导入偏好 › 默认安装策略」选择「覆盖原应用」或「独立多开」。
+</details>
+
+<details>
+<summary><b>之前用 SideStore 安装的 Ouro 或其他应用，能否直接由 Ouro 统一接管并 7 天续签？</b></summary>
+
+可以。使用同一个免费 Apple ID 登录 Ouro 并复用 SideStore 证书后，Ouro 会自动接管当前运行的 `app.ouro.host.<TeamID>` 宿主标识，不再额外注册多余的 App ID；对于同账号下由 SideStore 安装的其他主屏应用（如 LiveContainer），只需在「已签应用 › 其他工具已装」点「接管续签」或直接导入对应原始 `.ipa`，Ouro 会自动匹配原 `.TeamID` 标识原位无损覆盖（保留全部数据、0 新增 App ID），此后即可随 Ouro 一键统一续签。此外，「App ID 明细」中的释放倒计时为 Apple 云端 7 天名额冷却时间，不会随续签重置，应用实际剩余有效期以「续签」页和「已签应用」为准。
 </details>
 
 <details>
